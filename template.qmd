@@ -91,12 +91,20 @@ A professional academic website with pages for Research, Publications, Projects,
 
 ------------------------------------------------------------------------
 
+## What it costs {#what-it-costs}
+
+Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A custom domain such as `yourname.com` is optional, and costs about $15–25 AUD a year.
+
+**Students:** apply for [GitHub Education benefits](https://education.github.com/pack). They're free once GitHub has checked you're a student, and they include more GitHub Actions time (that's what builds and publishes your site) and the option to keep your files private. You can set up your site first and apply later. The benefits end when you stop being a student, so if your repository is private, make it public before then to keep your site online.
+
+------------------------------------------------------------------------
+
 ## Step 1 — Get the template {#step-1}
 
 1. Go to the [template repository](https://github.com/ccicm/academic-website-template) on GitHub
 2. Click the green **Use this template** button → **Create a new repository**
 3. Name your repository (e.g. `yourname-website` or just `yourname`)
-4. Set it to **Public**. Free GitHub accounts can only publish a site from a public repository. With a paid plan such as GitHub Pro, it can be **Private** instead (the site itself is still public)
+4. Set it to **Public**. Free GitHub accounts can only publish a site from a public repository. With [GitHub Education benefits](#what-it-costs) or a paid plan, it can be **Private** instead (the site itself is still public)
 5. Click **Create repository**
 
 You now have your own copy of the template in your GitHub account.
