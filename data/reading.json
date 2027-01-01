@@ -5,7 +5,15 @@
     "authors": "Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al.",
     "year": "2021",
     "journal": "BMJ",
-    "note": "An example entry. Write a sentence here about why the paper is worth reading."
+    "note": "An example entry. Write a sentence here about why the paper is worth reading.",
+    "themes": [
+      "Research methods"
+    ],
+    "tags": [
+      "Evidence synthesis",
+      "Reporting guidelines"
+    ],
+    "studyType": "Methods"
   },
   {
     "doi": "10.1038/sdata.2016.18",
@@ -13,7 +21,14 @@
     "authors": "Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., et al.",
     "year": "2016",
     "journal": "Scientific Data",
-    "note": "Another example. Replace these three with your own."
+    "note": "Another example. Replace these three with your own.",
+    "themes": [
+      "Open science"
+    ],
+    "tags": [
+      "Data sharing"
+    ],
+    "studyType": "Conceptual"
   },
   {
     "doi": "10.1126/science.aac4716",
@@ -21,6 +36,12 @@
     "authors": "Open Science Collaboration",
     "year": "2015",
     "journal": "Science",
-    "note": "Notes are optional, so you can leave this out."
+    "note": "Notes are optional, so you can leave this out.",
+    "themes": [
+      "Open science"
+    ],
+    "tags": [
+      "Replication"
+    ]
   }
 ]
