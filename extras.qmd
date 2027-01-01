@@ -76,51 +76,54 @@ Then fill in your papers:
     "authors": "Smith, J., Jones, A., et al.",
     "year": "2023",
     "journal": "Journal Name",
-    "note": "A short note about why this paper is worth reading."
+    "note": "A short note about why this paper is worth reading.",
+    "themes": ["Open science"],
+    "tags": ["Data sharing", "Replication"],
+    "studyType": "Review"
   }
 ]
 ```
 
 All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
 
-The page shows the first 5 entries, with a "show more" button for the rest.
+Visitors can search, sort and filter your papers, copy an APA reference, and export the ones they pick. The theme, topic and study type filters only appear if your papers use them.
 
 ### Fill it from a Google Sheet (optional) {#google-sheet}
 
-If you want to manage your reading list in a spreadsheet rather than editing JSON by hand, the template includes a Google Apps Script (`_extras/readinglist_appscript.gs`) that connects a Google Sheet to your site. Once set up, you paste a DOI, PMID, or APA citation into the sheet — metadata and tags are filled in automatically — then click **Sync to website now** to push `data/reading.json` directly to GitHub.
+With a Google Sheet, you paste in a DOI, PMID or APA reference and the details are filled in for you. Then you click once to send the list to your website. The list on your site is replaced by the one in your sheet each time, so add all your papers there.
 
 **What you'll need:**
 
-- A GitHub access token that only works on your website — create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires, because you'll need a new one then
-- A Google account with Google Sheets and Google Apps Script access
-- Optional: a free Groq API key from [console.groq.com](https://console.groq.com) — enables AI-generated reading notes
+- A Google account
+- A GitHub access token that only works on your website. Create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires
+- Optional: a free key from [console.groq.com](https://console.groq.com), for AI tag suggestions and draft notes. Paper titles, abstracts and your notes are sent to Groq if you use it
 
-**Setup:**
+**Set it up:**
 
 1. Create a new Google Sheet and open **Extensions → Apps Script**
-2. Delete the default code and paste the contents of `_extras/readinglist_appscript.gs`
-3. At the top of the script, update these two lines:
+2. Delete the code that's there, and paste in everything from `_extras/readinglist_appscript.gs`. You don't need to edit it
+3. Save it (**Ctrl+S**), then go back to your sheet and reload the page. A **📚 Reading List** menu appears after a few seconds
+4. Choose **Setup 1. Create the tabs**. The first time, Google asks you to give the script permission. It may warn that the app isn't verified, because it's your own copy: choose **Advanced**, then **Go to** your project. If nothing happens afterwards, choose the menu item again
+5. Choose **Setup 2. Connect to GitHub**, then paste your repository's address and your token
+6. If you have a Groq key, choose **Setup 3. Add a Groq key**
+7. Open the **Tags** tab and replace the example themes, topics and study types with your own
 
-```js
-GITHUB_OWNER: 'YOUR-GITHUB-USERNAME',
-GITHUB_REPO:  'YOUR-REPO-NAME',
-```
+**Add papers:**
 
-4. Also replace `youremail@institution.edu` with your email, everywhere it appears in the script (used for Crossref API politeness)
-5. Save the script (**Ctrl+S**), then reload your Google Sheet — a **📚 Reading List** menu will appear
-6. Run the setup steps in order from that menu (the first time, Google will ask you to give the script permission):
-   - **1. Set GitHub token** — paste your token
-   - **2. Set Groq API key** — optional, skip if you don't want AI-generated notes
-   - **3. Set up sheets & tags** — creates the Reading List, APA Input, and Tags sheets
-   - **5. Install APA trigger** — enables auto-processing when you paste into the sheet
+1. Paste a DOI, PMID, APA reference or title into column A of the **APA Input** tab. You can paste several at once, one per row
+2. Look in the **Reading List** tab. The details are filled in, with suggested tags
+3. Check the details and tags, and write a note if you'd like one. A DOI or PMID is the most reliable, because a title or reference can match the wrong paper
 
-**Adding papers:**
+**Send them to your site:** choose **📚 Reading List → Sync to website now**. Your site updates in a few minutes.
 
-Paste a DOI, PMID, or APA citation into column A of the **APA Input** sheet. The script resolves it to a DOI, fetches metadata from Crossref, suggests tags, and adds a new row to the Reading List. If you set a Groq key, a short reading note is generated automatically — edit it to match your voice.
+**Other things in the menu:**
 
-**Syncing to your site:**
-
-Click **📚 Reading List → Sync to website now**. The script commits `data/reading.json` to your GitHub repo. Your site rebuilds automatically within ~2 minutes.
+| Menu item | What it does |
+|---|---|
+| Fill in missing details | Looks up empty titles, authors, years, journals and abstracts. Useful after pasting a lot of DOIs straight into the Reading List tab |
+| Tidy tags | Moves study types into their own column, and fills in empty themes |
+| Tag with AI | Suggests tags for papers with an empty **Tag status**. Changes are yellow, so you can check them |
+| Draft missing notes with AI | Writes a first draft from the abstract. Read and edit these before you sync |
 
 ------------------------------------------------------------------------
 
