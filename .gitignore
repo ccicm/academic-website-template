@@ -1,0 +1,13 @@
+# Files R and RStudio make for themselves
+.Rhistory
+.RData
+.Rproj.user/
+
+# Files Quarto builds. GitHub rebuilds the site, so these don't need saving
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Files computers add to folders
+.DS_Store
+Thumbs.db
