@@ -11,10 +11,10 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 ## What you get
 
 - A clean, responsive personal academic website
-- Pages for Home, Research & Publications, Education & Experience, Projects, and Contact
+- Pages for Home, Research, Publications, Projects, Education & Experience, and Contact
 - **Live publications** — syncs automatically from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads
-- **Reading list** — a curated list of papers pulled from a simple JSON file, shown on the home and research pages
 - **Contact form** — powered by Web3Forms, no backend required
+- **Progress tracker** — an interactive timeline for a PhD or other long project
 - Automatic deployment — push a change, site updates within 2 minutes
 - Free hosting via GitHub Pages
 - Optional custom domain (e.g. `yourname.com`)
@@ -47,23 +47,25 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 
 | File | What it controls |
 |---|---|
-| `index.qmd` | Home page — name, bio, photo, tags, stats strip |
-| `pages/research.qmd` | Research focus, PhD timeline, publications (ORCID), reading list |
+| `index.qmd` | Home page — name, bio, photo, tags, featured cards |
+| `pages/research.qmd` | Research focus, PhD papers, progress tracker, supervisors |
+| `pages/publications.qmd` | Publications (from ORCID), profile links, peer review |
 | `pages/history.qmd` | Education, roles, memberships, skills |
 | `pages/projects.qmd` | Optional projects page — remove from `_quarto.yml` if not needed |
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
 | `data/timeline.json` | Progress tracker — rows, activities, quarters, milestones |
-| `data/reading.json` | Reading list entries — DOIs + notes |
-| `_quarto.yml` | Site title, navbar links, LinkedIn URL |
-| `template.qmd` | The setup guide — delete it, and its navbar link in `_quarto.yml`, when you're finished with it |
-| `styles.css` | Colours and fonts — edit `--navy` and `--accent` at the top |
+| `_quarto.yml` | Site title, menu, and links to your profiles |
+| `template.qmd` | The setup guide — delete it, and its menu link in `_quarto.yml`, when you're finished with it |
+| `styles.css` | Colours and fonts — edit the four colours at the top |
 | `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
+| `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png` | The browser tab icon |
+| `pages/reading-list.qmd`, `data/reading.json` | Optional reading list page |
 
 ---
 
 ## Connecting your ORCID
 
-Open `pages/research.qmd` and update these two lines near the bottom:
+Open `pages/publications.qmd` and update these two lines:
 
 ```js
 const ORCID_ID    = 'YOUR-ORCID-ID';     // e.g. '0000-0000-0000-0000'
@@ -71,31 +73,6 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=YOURID';
 ```
 
 Make sure your ORCID profile is set to public. Publications update automatically on every page load — no manual list to maintain.
-
----
-
-## Updating your reading list
-
-Open `data/reading.json` and add entries in this format:
-
-```json
-[
-  {
-    "doi": "10.1000/xyz123",
-    "title": "Full paper title",
-    "authors": "Smith, J., Jones, A., et al.",
-    "year": "2023",
-    "journal": "Journal Name",
-    "note": "A short note about why this paper is worth reading."
-  }
-]
-```
-
-All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync (see below) to have them saved for you.
-
-The homepage shows the first 3 entries. The research page shows up to 5, with a "show more" button for the rest. New entries go at the top of the list.
-
-**Optional — Google Sheets sync:** The template includes `readinglist_appscript.gs`, a Google Apps Script that connects a Google Sheet to your site. Paste a DOI, PMID, or APA citation into the sheet and metadata + tags are filled in automatically. One click pushes `data/reading.json` to GitHub. See the instructions in the [full setup guide](https://ccicm.github.io/academic-website-template/template.html#optional-sync-your-reading-list-from-google-sheets).
 
 ---
 
@@ -112,21 +89,29 @@ The homepage shows the first 3 entries. The research page shows up to 5, with a 
 
 ## Changing colours
 
-Open `styles.css` and edit the two variables at the top:
+Open `styles.css` and edit the four colours at the top:
 
 ```css
---navy:   #1a2e4a;   /* headings, buttons, navbar */
---accent: #c8922a;   /* highlights, labels, hover states */
+--navy:        #1e3a2a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #2a5040;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c05a4a;   /* highlights and lines */
+--accent-text: #b04e3f;   /* a darker accent, so small text is easy to read */
 ```
 
 Any hex colour works. Some examples:
 
-| Palette | `--navy` | `--accent` |
-|---|---|---|
-| Navy & amber (default) | `#1a2e4a` | `#c8922a` |
-| Deep green & terracotta | `#1e3a2a` | `#c05a4a` |
-| Slate & teal | `#1a2a3a` | `#2a8a7a` |
-| Plum & coral | `#3a1a3a` | `#c8522a` |
+| Palette | `--navy` | `--navy-light` | `--accent` | `--accent-text` |
+|---|---|---|---|---|
+| Deep green & terracotta (default) | `#1e3a2a` | `#2a5040` | `#c05a4a` | `#b04e3f` |
+| Navy & amber | `#1a2e4a` | `#31435c` | `#c8922a` | `#8c661d` |
+| Slate & teal | `#1a2a3a` | `#313f4e` | `#2a8a7a` | `#1d6155` |
+| Plum & coral | `#3a1a3a` | `#4e314e` | `#c8522a` | `#8c391d` |
+
+---
+
+## Optional: reading list
+
+The **More** menu includes a small Reading List page, which shows the papers in `data/reading.json`. The [setup guide](https://ccicm.github.io/academic-website-template/template.html#optional-reading-list) explains how to fill it in, sync it from a Google Sheet, or remove it.
 
 ---
 

@@ -7,21 +7,34 @@ project:
 website:
   title: "Your Name"
   favicon: favicon.ico
+  search: false
   navbar:
     left:
-      - href: template.qmd
-        text: Website Template
       - href: pages/research.qmd
         text: Research
-      - href: pages/history.qmd
-        text: Education & Experience
+      - href: pages/publications.qmd
+        text: Publications
       - href: pages/projects.qmd
         text: Projects
-      - href: pages/contact.qmd
-        text: Contact
+      - text: More
+        menu:
+          - href: pages/history.qmd
+            text: Education & Experience
+          - href: pages/reading-list.qmd
+            text: Reading List
+      - href: template.qmd
+        text: Setup guide
     right:
-      - text: LinkedIn
+      - text: ORCID ↗
+        href: https://orcid.org/YOUR-ORCID-ID
+      - text: Google Scholar ↗
+        href: https://scholar.google.com/citations?user=YOURID
+      - text: GitHub ↗
+        href: https://github.com/yourusername
+      - text: LinkedIn ↗
         href: https://www.linkedin.com/in/yourlinkedinhandle
+      - text: Contact me
+        href: pages/contact.qmd
 
 # The language your site is written in, so screen readers pronounce it properly.
 # Change it if you need to, e.g. en-AU, en-US, fr or de.

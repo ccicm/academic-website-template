@@ -1,86 +1,13 @@
 ---
-title: ""
-pagetitle: "Contact"
+title: "Contact"
 page-layout: full
 ---
 
 ::: page-header
-# Get in touch
+# Contact
 :::
 
-------------------------------------------------------------------------
-
 ```{=html}
-<style>
-.ccm-type-label {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem; font-weight: 700;
-  color: var(--navy); letter-spacing: 0.04em;
-  text-transform: uppercase; margin-bottom: 0.6rem; display: block;
-}
-.ccm-type-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.25rem; }
-.ccm-type-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem; font-weight: 600;
-  color: var(--text-muted); background: var(--bg-card);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 0.35rem 0.9rem; cursor: pointer;
-  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.15s;
-}
-.ccm-type-btn:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-1px); }
-.ccm-type-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-.ccm-type-btn.bug-btn { border-color: var(--accent-text); color: var(--accent-text); }
-.ccm-type-btn.bug-btn:hover, .ccm-type-btn.bug-btn.active { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
-.ccm-form-wrap {
-  display: none; margin-top: 1.75rem;
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 2rem;
-  box-shadow: var(--shadow-sm);
-  animation: ccmFadeUp 0.22s ease both;
-}
-.ccm-form-wrap.visible { display: block; }
-@keyframes ccmFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.ccm-selected-type {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--accent-text);
-  margin-bottom: 1.25rem; display: block;
-}
-.ccm-form-group { margin-bottom: 1.25rem; }
-.ccm-label {
-  display: block; font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 0.4rem; letter-spacing: 0.01em;
-}
-.ccm-input {
-  width: 100%; padding: 0.65rem 0.9rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.92rem; color: #1a1a1a;
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 8px; box-sizing: border-box;
-  transition: border-color 0.18s, box-shadow 0.18s;
-}
-.ccm-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26,46,74,0.08); background: #fff; }
-.ccm-textarea { min-height: 120px; resize: vertical; line-height: 1.65; }
-.ccm-footer-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.25rem; }
-.ccm-submit {
-  display: inline-block; padding: 0.6rem 1.4rem;
-  background: var(--navy); color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.875rem; font-weight: 600;
-  border: 2px solid var(--navy); border-radius: 999px;
-  cursor: pointer; transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(26,46,74,0.18);
-}
-.ccm-submit:hover { background: var(--navy-light); border-color: var(--navy-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,46,74,0.28); }
-.ccm-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-.ccm-clear { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 0; transition: color 0.18s; }
-.ccm-clear:hover { color: var(--navy); }
-.ccm-status { margin-top: 0.75rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 600; min-height: 1.2em; }
-.ccm-status.success { color: #2d7a4f; }
-.ccm-status.error   { color: #c0392b; }
-</style>
-
 <span class="ccm-type-label" id="ccm-type-label">What are you getting in touch about?</span>
 <div class="ccm-type-row" role="group" aria-labelledby="ccm-type-label">
   <button type="button" class="ccm-type-btn" aria-pressed="false" onclick="setType('research')">Research & collaboration</button>

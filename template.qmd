@@ -1,6 +1,5 @@
 ---
-title: ""
-pagetitle: "Setup guide"
+title: "Setup guide"
 page-layout: full
 ---
 
@@ -14,11 +13,25 @@ page-layout: full
 
 This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. Everything below walks you through each step.
 
+::: jump-nav
+[1. Get the template](#step-1){.jump-link}
+[2. Turn on the site](#step-2){.jump-link}
+[3. Download it](#step-3){.jump-link}
+[4. Edit your content](#step-4){.jump-link}
+[5. Publications](#step-5){.jump-link}
+[6. Contact form](#step-6){.jump-link}
+[7. Photo](#step-7){.jump-link}
+[8. Preview](#step-8){.jump-link}
+[9. Publish](#step-9){.jump-link}
+[Optional extras](#optional-change-the-colours){.jump-link}
+[Troubleshooting](#troubleshooting){.jump-link}
+:::
+
 ------------------------------------------------------------------------
 
 ## What you'll end up with
 
-A professional academic website with pages for Research & Publications, Education & Experience, Projects, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. A reading list pulled from a simple JSON file appears on both the home and research pages. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
+A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
 
 ------------------------------------------------------------------------
 
@@ -48,7 +61,7 @@ A professional academic website with pages for Research & Publications, Educatio
 
 ------------------------------------------------------------------------
 
-## Step 1 — Get the template
+## Step 1 — Get the template {#step-1}
 
 1. Go to the [template repository](https://github.com/ccicm/academic-website-template) on GitHub
 2. Click the green **Use this template** button → **Create a new repository**
@@ -60,7 +73,7 @@ You now have your own copy of the template in your GitHub account.
 
 ------------------------------------------------------------------------
 
-## Step 2 — Enable GitHub Pages
+## Step 2 — Enable GitHub Pages {#step-2}
 
 1. In your new repository, click **Settings** (top right of the repo nav)
 2. In the left sidebar, click **Pages**
@@ -72,7 +85,7 @@ After 1–2 minutes the run will get a green tick, and your site's URL will appe
 
 ------------------------------------------------------------------------
 
-## Step 3 — Download the files to your computer
+## Step 3 — Download the files to your computer {#step-3}
 
 1. Open **GitHub Desktop**
 2. Click **File → Clone Repository**
@@ -83,19 +96,24 @@ You'll see all the site files in the **Files** tab in RStudio.
 
 ------------------------------------------------------------------------
 
-## Step 4 — Edit your content
+## Step 4 — Edit your content {#step-4}
 
 All the content lives in `.qmd` files — plain text files with a little formatting syntax. Just replace the placeholder text with your own.
 
 ::: role-section
 ::: role-block
 [`index.qmd` — Home page]{.role-title}
-[Replace `Your Name`, the tag pills, and the bio paragraph. Add your photo (see Step 8). Edit the stats strip to reflect your own numbers and milestones.]{.role-desc}
+[Replace `Your Name`, the tag pills, and the bio paragraph. Add your photo (see Step 7). Then fill in the two Featured cards: what you're working on, and your latest paper.]{.role-desc}
 :::
 
 ::: role-block
-[`pages/research.qmd` — Research & Publications]{.role-title}
-[Update the research focus paragraph and the paper cards. The progress tracker reads from `data/timeline.json` — edit that file to set your current quarter, completion year, row labels, and activity list (see Step 4b below). Then find `const ORCID_ID = '...'` near the bottom of the page and replace it with your own ORCID identifier — publications will load and update automatically from there. Also update the `SCHOLAR_URL` constant and the sidebar profile links.]{.role-desc}
+[`pages/research.qmd` — Research]{.role-title}
+[Update the research focus paragraph and the paper cards. The progress tracker reads from `data/timeline.json` — edit that file to set your current quarter, completion year, row labels, and activity list (see Step 4b below).]{.role-desc}
+:::
+
+::: role-block
+[`pages/publications.qmd` — Publications]{.role-title}
+[Add your ORCID so your papers load by themselves (see Step 5). Update the profile links beside the list and the peer review section.]{.role-desc}
 :::
 
 ::: role-block
@@ -105,7 +123,7 @@ All the content lives in `.qmd` files — plain text files with a little formatt
 
 ::: role-block
 [`pages/projects.qmd` — Projects]{.role-title}
-[Optional page for side projects, tools, or works in progress. Each card has a status badge (Live / In progress / Planned), tag pills, and link buttons. Remove the page from `_quarto.yml` if you don't need it.]{.role-desc}
+[Optional page for side projects, tools, or works in progress. Each card has a status badge (Live / In progress / Planned), tag pills, and link buttons. If you don't need it, delete the file and its two lines in `_quarto.yml`.]{.role-desc}
 :::
 
 ::: role-block
@@ -115,12 +133,17 @@ All the content lives in `.qmd` files — plain text files with a little formatt
 
 ::: role-block
 [`_quarto.yml` — Site title and navigation]{.role-title}
-[Change the `title` field to your name. Update the LinkedIn URL in the `right:` section of the navbar. Add or remove nav items to match your pages.]{.role-desc}
+[Change the `title` field to your name. Update the ORCID, Google Scholar, GitHub, and LinkedIn links in the `right:` section, and delete any you don't use. Add or remove menu items to match your pages.]{.role-desc}
+:::
+
+::: role-block
+[`favicon` files — Browser tab icon]{.role-title}
+[The template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names.]{.role-desc}
 :::
 
 ::: role-block
 [`template.qmd` — This guide]{.role-title}
-[Your copy of the site includes this page. When you're finished with it, delete `template.qmd`, and delete the `template.qmd` and `Website Template` lines from the navbar in `_quarto.yml`.]{.role-desc}
+[Your copy of the site includes this page. When you're finished with it, delete `template.qmd`, and delete the `template.qmd` and `Setup guide` lines from the menu in `_quarto.yml`.]{.role-desc}
 :::
 :::
 
@@ -146,12 +169,12 @@ Add or remove as many rows and activities as you need. If you don't want the tra
 
 ------------------------------------------------------------------------
 
-## Step 5 — Connect your ORCID
+## Step 5 — Connect your ORCID {#step-5}
 
-Publications on the Research page load live from ORCID — no manual list to maintain. To connect your own profile:
+The Publications page loads live from ORCID — no manual list to maintain. To connect your own profile:
 
 1. Make sure your ORCID profile is set to **public** and your works are added at [orcid.org](https://orcid.org)
-2. Open `pages/research.qmd` and find these two lines near the bottom of the page:
+2. Open `pages/publications.qmd` and find these two lines:
 
 ```js
 const ORCID_ID    = 'YOUR-ORCID-ID';
@@ -167,7 +190,7 @@ The page will now show your 6 most recent publications, each with a journal favi
 
 ------------------------------------------------------------------------
 
-## Step 6 — Set up the contact form
+## Step 6 — Set up the contact form {#step-6}
 
 The contact page uses [Web3Forms](https://web3forms.com) to receive messages without any backend or server.
 
@@ -184,9 +207,93 @@ Submissions will be delivered to the email address you registered with Web3Forms
 
 ------------------------------------------------------------------------
 
-## Step 7 — Add your reading list
+## Step 7 — Add your photo {#step-7}
 
-The homepage and research page show a curated list of papers you've been reading, pulled from `data/reading.json`. To update it:
+1. Find a headshot photo (square or portrait crops work best)
+2. Rename it `profile.jpg` (or any name you like)
+3. Put it in the `images/` folder inside your project
+4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
+
+5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
+
+```html
+<img src="images/profile.jpg" alt="Your Name" class="profile-img">
+```
+
+------------------------------------------------------------------------
+
+## Step 8 — Preview locally {#step-8}
+
+Before publishing, you can preview your site on your own computer.
+
+In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
+
+```
+quarto preview
+```
+
+A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
+
+------------------------------------------------------------------------
+
+## Step 9 — Publish your changes {#step-9}
+
+1. Open **GitHub Desktop**
+2. You'll see all the files you've changed listed on the left
+3. At the bottom left, type a short summary (e.g. `update bio`) and click **Commit to main**
+4. Click **Push origin** at the top
+
+Your site will rebuild automatically and be live within about 2 minutes. Check the **Actions** tab in your GitHub repository to watch it deploy.
+
+------------------------------------------------------------------------
+
+## Optional: Change the colours
+
+Open `styles.css` and find these four colours near the top:
+
+```css
+--navy:        #1e3a2a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #2a5040;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c05a4a;   /* highlights and lines */
+--accent-text: #b04e3f;   /* a darker accent, so small text is easy to read */
+```
+
+Replace the colour codes with any you like. `--accent-text` is used for small writing, so keep it dark enough to read. A few sets that work:
+
+| Palette | `--navy` | `--navy-light` | `--accent` | `--accent-text` |
+|---|---|---|---|---|
+| Deep green & terracotta (default) | `#1e3a2a` | `#2a5040` | `#c05a4a` | `#b04e3f` |
+| Navy & amber | `#1a2e4a` | `#31435c` | `#c8922a` | `#8c661d` |
+| Slate & teal | `#1a2a3a` | `#313f4e` | `#2a8a7a` | `#1d6155` |
+| Plum & coral | `#3a1a3a` | `#4e314e` | `#c8522a` | `#8c391d` |
+
+------------------------------------------------------------------------
+
+## Optional: Custom domain
+
+If you want your site at `yourname.com` instead of the default GitHub URL:
+
+1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
+2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
+3. In your domain registrar's DNS settings, add these four A records and one CNAME:
+
+| Type | Host | Value |
+|---|---|---|
+| A Record | @ | 185.199.108.153 |
+| A Record | @ | 185.199.109.153 |
+| A Record | @ | 185.199.110.153 |
+| A Record | @ | 185.199.111.153 |
+| CNAME Record | www | yourgithubusername.github.io |
+
+4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
+
+This is often ready within an hour, but DNS changes can take up to 24 hours.
+
+------------------------------------------------------------------------
+
+## Optional: Reading list
+
+Under **More** there's a small page for papers you'd recommend, pulled from `data/reading.json`. If you don't want it, delete `pages/reading-list.qmd` and its two lines in `_quarto.yml`. To fill it in:
 
 1. Open `data/reading.json`
 2. Add entries in this format:
@@ -206,7 +313,7 @@ The homepage and research page show a curated list of papers you've been reading
 
 All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
 
-The homepage shows the first 3 entries; the research page shows up to 5, with a "show more" button for the rest.
+The page shows the first 5 entries, with a "show more" button for the rest.
 
 ------------------------------------------------------------------------
 
@@ -246,89 +353,6 @@ Paste a DOI, PMID, or APA citation into column A of the **APA Input** sheet. The
 **Syncing to your site:**
 
 Click **📚 Reading List → Sync to website now**. The script commits `data/reading.json` to your GitHub repo. Your site rebuilds automatically within ~2 minutes.
-
-------------------------------------------------------------------------
-
-## Step 8 — Add your photo
-
-1. Find a headshot photo (square or portrait crops work best)
-2. Rename it `profile.jpg` (or any name you like)
-3. Put it in the `images/` folder inside your project
-4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
-
-5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
-
-```html
-<img src="images/profile.jpg" alt="Your Name" class="profile-img">
-```
-
-------------------------------------------------------------------------
-
-## Step 9 — Preview locally
-
-Before publishing, you can preview your site on your own computer.
-
-In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
-
-```
-quarto preview
-```
-
-A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
-
-------------------------------------------------------------------------
-
-## Step 10 — Publish your changes
-
-1. Open **GitHub Desktop**
-2. You'll see all the files you've changed listed on the left
-3. At the bottom left, type a short summary (e.g. `update bio`) and click **Commit to main**
-4. Click **Push origin** at the top
-
-Your site will rebuild automatically and be live within about 2 minutes. Check the **Actions** tab in your GitHub repository to watch it deploy.
-
-------------------------------------------------------------------------
-
-## Optional: Change the colours
-
-Open `styles.css` and find these two variables near the top:
-
-```css
---navy:   #1a2e4a;   /* headings, buttons, navbar */
---accent: #c8922a;   /* highlights, labels, hover states */
-```
-
-Replace the hex colour codes with any colours you like. A few examples:
-
-| Palette | `--navy` | `--accent` |
-|---|---|---|
-| Navy & amber (default) | `#1a2e4a` | `#c8922a` |
-| Deep green & terracotta | `#1e3a2a` | `#c05a4a` |
-| Deep green & gold | `#1a3a2a` | `#b8860b` |
-| Slate & teal | `#1a2a3a` | `#2a8a7a` |
-| Plum & coral | `#3a1a3a` | `#c8522a` |
-
-------------------------------------------------------------------------
-
-## Optional: Custom domain
-
-If you want your site at `yourname.com` instead of the default GitHub URL:
-
-1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
-2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
-3. In your domain registrar's DNS settings, add these four A records and one CNAME:
-
-| Type | Host | Value |
-|---|---|---|
-| A Record | @ | 185.199.108.153 |
-| A Record | @ | 185.199.109.153 |
-| A Record | @ | 185.199.110.153 |
-| A Record | @ | 185.199.111.153 |
-| CNAME Record | www | yourgithubusername.github.io |
-
-4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
-
-This is often ready within an hour, but DNS changes can take up to 24 hours.
 
 ------------------------------------------------------------------------
 
