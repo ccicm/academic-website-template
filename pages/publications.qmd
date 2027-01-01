@@ -4,6 +4,22 @@ page-layout: full
 engine: markdown
 ---
 
+:::: {.content-visible when-meta="setup-notes"}
+::: setup-note
+**Setup note: Publications**
+
+Your papers load from ORCID by themselves, so there's no list to keep up to date. In `pages/publications.qmd`:
+
+1. Find `UPDATE THESE TWO LINES`, and put in your ORCID and Google Scholar address
+2. At [orcid.org](https://orcid.org), check that your papers are on your profile and set to **public**
+3. Change the links under `Find me online`, and the peer review section. Delete either if you don't need it
+
+No papers yet? [Delete the page](../design.qmd#menu) for now.
+
+[Next: Projects →](projects.qmd)
+:::
+::::
+
 ::: hero-wrapper
 ::: hero-text
 # Publications
@@ -187,6 +203,10 @@ async function fetchFullWork(putCode, doi) {
 
 async function loadOrcidPublications() {
   const container = document.getElementById('orcid-pubs');
+  if (ORCID_ID === 'YOUR-ORCID-ID') {
+    container.innerHTML = '<p class="pub-loading">Your papers will show here once you add your ORCID.</p>';
+    return;
+  }
   try {
     const res = await fetch(`https://pub.orcid.org/v3.0/${ORCID_ID}/works`, { headers: { 'Accept': 'application/json' } });
     if (!res.ok) throw new Error();

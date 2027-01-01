@@ -3,11 +3,23 @@ title: "Projects"
 page-layout: full
 ---
 
+:::: {.content-visible when-meta="setup-notes"}
+::: setup-note
+**Setup note: Projects**
+
+Everything on this page is in `pages/projects.qmd`. It suits software, tools, datasets, or anything else you've made.
+
+Copy a card to add a project. The badge colour comes from `.status-live`, `.status-wip`, or `.status-planned`.
+
+[Next: Education & Experience →](history.qmd)
+:::
+::::
+
 ::: page-header
 # Projects
 :::
 
-A mix of research tools, open-source work, and things built along the way. Some are polished and live; others are works in progress.
+One or two sentences about the kinds of things you make.
 
 ------------------------------------------------------------------------
 
@@ -18,7 +30,7 @@ A mix of research tools, open-source work, and things built along the way. Some 
 
 ### Project title
 
-Description of your project — what it does, who it's for, and what it contributes.
+Two sentences: what it does, and who it's for.
 
 ::: project-tags
 [Tag 1]{.project-tag} [Tag 2]{.project-tag} [Tag 3]{.project-tag}
@@ -35,7 +47,7 @@ Description of your project — what it does, who it's for, and what it contribu
 
 ### Project title
 
-Description of your project — what it does, who it's for, and what it contributes.
+Two sentences: what it does, and who it's for.
 
 ::: project-tags
 [Tag 1]{.project-tag} [Tag 2]{.project-tag}
@@ -51,7 +63,7 @@ Description of your project — what it does, who it's for, and what it contribu
 
 ### Project title
 
-Description of your project — what it does, who it's for, and what it contributes.
+Two sentences: what it does, and who it's for.
 
 ::: project-tags
 [Tag 1]{.project-tag} [Tag 2]{.project-tag}

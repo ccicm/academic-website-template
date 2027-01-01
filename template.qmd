@@ -1,66 +1,32 @@
 ---
-title: "Setup guide"
+title: "Get online"
 page-layout: full
 ---
 
 ::: page-header
-# Build your own academic website
+# Get online
 :::
 
 ::: profile-links-row
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. Five steps get your site online. After that, [add extras](extras.qmd) in any order, such as your ORCID publications, a contact form, a blog, or your own web address.
+This is the template I used to build my site. It's free, and you don't need to know how to code. This page is the technical part: getting your site onto the internet, and sending changes to it. Next, [make it yours](design.qmd).
 
 ::: jump-nav
+[What you'll need](#what-youll-need){.jump-link}
 [1. Get the template](#step-1){.jump-link}
 [2. Turn on the site](#step-2){.jump-link}
 [3. Download it](#step-3){.jump-link}
-[4. Make it yours](#step-4){.jump-link}
+[4. Preview](#step-4){.jump-link}
 [5. Publish](#step-5){.jump-link}
-[Add extras](extras.qmd){.jump-link}
+[Custom domain](#custom-domain){.jump-link}
 [Troubleshooting](#troubleshooting){.jump-link}
 :::
 
 ------------------------------------------------------------------------
 
-## Try a colourway {#try-a-colourway}
-
-Pick one, then look around the site. This is only a preview for you. To keep one, open `_quarto.yml` and change `navy` in the line `var siteColours = 'navy';` to `teal`, `plum` or `charcoal`. You can also [use your own colours](extras.qmd#own-colours).
-
-```{=html}
-<div class="colour-picker" role="group" aria-label="Colourways">
-  <button type="button" class="colour-btn" data-pick="navy" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2e4a 50%,#c8922a 50%)"></span>Navy</button>
-  <button type="button" class="colour-btn" data-pick="teal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2a3a 50%,#2a8a7a 50%)"></span>Teal</button>
-  <button type="button" class="colour-btn" data-pick="plum" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#3a1a3a 50%,#c8522a 50%)"></span>Plum</button>
-  <button type="button" class="colour-btn" data-pick="charcoal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#2a2d34 50%,#3f78c4 50%)"></span>Charcoal</button>
-</div>
-<script>
-(function() {
-  var buttons = document.querySelectorAll('.colour-btn'), root = document.documentElement;
-  function show() { buttons.forEach(function(b) { b.setAttribute('aria-pressed', b.dataset.pick === root.dataset.colours); }); }
-  buttons.forEach(function(b) {
-    b.addEventListener('click', function() {
-      root.dataset.colours = b.dataset.pick;
-      try { sessionStorage.setItem('tryColours', keptColours + '>' + b.dataset.pick); } catch (e) {}
-      show();
-    });
-  });
-  show();
-})();
-</script>
-```
-
-------------------------------------------------------------------------
-
-## What you'll end up with
-
-A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add [your own web address](extras.qmd#custom-domain) (e.g. `yourname.com`).
-
-------------------------------------------------------------------------
-
-## What you'll need
+## What you'll need {#what-youll-need}
 
 ::: role-section
 ::: role-block
@@ -88,7 +54,7 @@ A professional academic website with pages for Research, Publications, Projects,
 
 ## What it costs {#what-it-costs}
 
-Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A [custom domain](extras.qmd#custom-domain) such as `yourname.com` is optional, and costs about $15–25 AUD a year.
+Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A [custom domain](#custom-domain) such as `yourname.com` is optional, and costs about $15–25 AUD a year.
 
 **Students:** apply for [GitHub Education benefits](https://education.github.com/pack). They're free once GitHub has checked you're a student, and they include more GitHub Actions time (that's what builds and publishes your site) and the option to keep your files private. You can set up your site first and apply later. The benefits end when you stop being a student, so if your repository is private, make it public before then to keep your site online.
 
@@ -129,29 +95,17 @@ You'll see all the site files in the **Files** tab in RStudio.
 
 ------------------------------------------------------------------------
 
-## Step 4 — Make it yours {#step-4}
+## Step 4 — Preview your site {#step-4}
 
-The template is a starting shell. Rename pages, delete them, move sections around, or add your own. Each page is a `.qmd` file, which is plain text with a little formatting. Open one and replace the placeholder text.
+This shows your site on your own computer, so you can see changes before anyone else does.
 
-| Page | File | What it's for |
-|---|---|---|
-| Home | `index.qmd` | Who you are and where to go next. Two or three sentences is plenty |
-| Research | `pages/research.qmd` | Your focus in plain language, then a card for each paper or project |
-| Publications | `pages/publications.qmd` | Your papers, loaded from ORCID |
-| Projects | `pages/projects.qmd` | Software, tools, datasets, and side projects |
-| Education & Experience | `pages/history.qmd` | Your CV, newest first |
-| Contact | `pages/contact.qmd` | A contact form |
-| Menu | `_quarto.yml` | Your name, the page names, and your profile links |
+In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
 
-**Add a page or dropdown menu:** see [Add a page](extras.qmd#add-a-page).
+```
+quarto preview
+```
 
-**Rename a page:** change its name in `_quarto.yml`, then change the `title` and heading at the top of its file. Leave the file name as it is, so links to the page keep working.
-
-**Delete a page:** delete its file and its two lines in `_quarto.yml`, then remove any buttons that link to it.
-
-The **More** menu can't be empty, or your site won't build. If you delete Education & Experience and nothing else is in that menu, put `# ` in front of `- text: More` and the `menu:` line under it. Take them out again when you add a page there.
-
-**Before you share your site:** the Publications and Contact pages need [your ORCID](extras.qmd#orcid) and [a form key](extras.qmd#contact-form) to work. Each takes a few minutes, or you can delete those pages. There's also a spot for [your photo](extras.qmd#photo) on the home page.
+A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
 
 ------------------------------------------------------------------------
 
@@ -164,11 +118,29 @@ The **More** menu can't be empty, or your site won't build. If you delete Educat
 
 Your site will rebuild automatically and be live within about 2 minutes. Check the **Actions** tab in your GitHub repository to watch it deploy.
 
+That's the technical part done. Now [make it yours →](design.qmd)
+
 ------------------------------------------------------------------------
 
-## When you're finished with this guide {#remove-guide}
+## Optional: Custom domain {#custom-domain}
 
-Delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`.
+If you want your site at `yourname.com` instead of the default GitHub URL:
+
+1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
+2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
+3. In your domain registrar's DNS settings, add these four A records and one CNAME:
+
+| Type | Host | Value |
+|---|---|---|
+| A Record | @ | 185.199.108.153 |
+| A Record | @ | 185.199.109.153 |
+| A Record | @ | 185.199.110.153 |
+| A Record | @ | 185.199.111.153 |
+| CNAME Record | www | yourgithubusername.github.io |
+
+4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
+
+This is often ready within an hour, but DNS changes can take up to 24 hours. If your site shows as insecure, the certificate probably isn't ready yet. The **Enforce HTTPS** box becomes available once it is.
 
 ------------------------------------------------------------------------
 

@@ -7,24 +7,15 @@ page-layout: full
 # Add extras
 :::
 
-Everything here is optional, and nothing depends on anything else. Get your [site online](template.qmd) first, then add one extra at a time and check your site after each. Most of the files are in the `_extras` folder, which stays off your website until you use something from it.
+Everything here is optional, and nothing depends on anything else. Get your site [online](template.qmd) and [fill in your pages](design.qmd) first. Then add one extra at a time and check your site after each. Most of the files are in the `_extras` folder, which stays off your website until you use something from it.
 
 | Extra | What it adds | You'll need |
 |---|---|---|
-| [ORCID publications](#orcid) | Your papers, loaded from ORCID | An ORCID profile |
-| [Contact form](#contact-form) | Messages sent to your email | A free Web3Forms key |
-| [Your photo](#photo) | Your photo on the home page | A photo |
-| [Preview](#preview) | See changes before you publish them | RStudio and Quarto |
-| [More pages](#add-a-page) | Teaching, a blog, resources, or your own page | Nothing |
-| [Dropdown menus](#dropdown) | Pages grouped under one menu item | Nothing |
 | [Reading list](#reading-list) | Papers you recommend | Nothing |
 | [Home page cards](#home-page-cards) | An upcoming talk, or your latest post | Nothing |
 | [Progress tracker](#progress-tracker) | A timeline for a PhD or other long project | Nothing |
 | [Software and data](#software-and-data) | A list on your Publications page | Nothing |
 | [Citation counts](#citation-counts) | Citations, h-index, and i10-index | A SerpApi key, if you want them to update by themselves |
-| [Your own colours](#own-colours) | Colours beyond the four built-in sets | Nothing |
-| [Browser tab icon](#tab-icon) | Your own icon in the browser tab | An image in the four icon formats |
-| [Custom domain](#custom-domain) | An address like `yourname.com` | A domain, about $15–25 AUD a year |
 | [Visitor counts](#visitor-counts) | How many people visit | A GoatCounter account |
 | [Search and sharing](#search-and-sharing) | Better search results and link previews | Nothing |
 
@@ -35,97 +26,7 @@ Everything here is optional, and nothing depends on anything else. Get your [sit
 
 ------------------------------------------------------------------------
 
-## Finish your pages
-
-### ORCID publications {#orcid}
-
-The Publications page loads live from ORCID — no manual list to maintain. To connect your own profile:
-
-1. Make sure your ORCID profile is set to **public** and your works are added at [orcid.org](https://orcid.org)
-2. Open `pages/publications.qmd` and find these two lines:
-
-```js
-const ORCID_ID    = 'YOUR-ORCID-ID';
-const SCHOLAR_URL = 'https://scholar.google.com/citations?user=YOURID';
-```
-
-3. Replace `YOUR-ORCID-ID` with your own ORCID (the 16-digit number from your ORCID profile URL, e.g. `0000-0000-0000-0000`)
-4. Replace the Scholar URL with your own Google Scholar profile URL
-
-The page will now show your 6 most recent publications, each with a journal favicon, linked journal name, Copy APA 7 button, and Download RIS button. A "View all on Google Scholar" link appears at the bottom.
-
-**Note:** If your ORCID profile is empty or private, the publications block will show a fallback message. You can verify your ORCID is public by visiting `https://pub.orcid.org/v3.0/YOUR-ORCID-ID/works` in a browser — if it returns data, the page will load correctly.
-
-### Contact form {#contact-form}
-
-The contact page uses [Web3Forms](https://web3forms.com) to receive messages without any backend or server.
-
-1. Go to [web3forms.com](https://web3forms.com) and enter your email address to get a free access key
-2. Open `pages/contact.qmd` and find this line:
-
-```html
-<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
-```
-
-3. Replace `YOUR-ACCESS-KEY` with the key from Web3Forms
-
-Submissions will be delivered to the email address you registered with Web3Forms.
-
-### Your photo {#photo}
-
-1. Find a headshot photo (square or portrait crops work best)
-2. Rename it `profile.jpg` (or any name you like)
-3. Put it in the `images/` folder inside your project
-4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
-
-5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
-
-```html
-<img src="images/profile.jpg" alt="Your Name" class="profile-img">
-```
-
-### Preview on your computer {#preview}
-
-Before publishing, you can preview your site on your own computer.
-
-In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
-
-```
-quarto preview
-```
-
-A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
-
-------------------------------------------------------------------------
-
 ## Pages
-
-### Add a page {#add-a-page}
-
-1. Put the page's file in the `pages` folder. Move a ready-made one out of `_extras` (`teaching.qmd`, `resources.qmd`, or the whole `writing` folder for a blog), or copy a page you already have and give the file a new name
-2. In `_quarto.yml`, add the file and the name you want in the menu:
-
-```yaml
-      - href: pages/teaching.qmd
-        text: Teaching
-```
-
-3. Open the file, and change the `title` and heading at the top to match
-
-The ready-made pages already have their lines under **More**, so you can turn those on instead.
-
-### Make a dropdown menu {#dropdown}
-
-**More** is a dropdown. Change the word `More` to rename it, or copy this to make another one. Each page goes under `menu:`, and the spaces at the start of each line matter:
-
-```yaml
-      - text: More
-        menu:
-          - href: pages/history.qmd
-            text: Education & Experience
-          - href: pages/teaching.qmd
-            text: Teaching
-```
 
 ### Reading list {#reading-list}
 
@@ -287,47 +188,6 @@ If Google Scholar can't be reached, your site shows the numbers in `data/citatio
 
 ------------------------------------------------------------------------
 
-## Looks and address
-
-### Your own colours {#own-colours}
-
-To use one of the four colourways, see [Try a colourway](template.qmd#try-a-colourway). To use your own, leave `var siteColours = 'navy';` in `_quarto.yml` as it is, then open `styles.css` and edit these four near the top:
-
-```css
---navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
---navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
---accent:      #c8922a;   /* highlights and lines */
---accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
-```
-
-`--accent-text` is used for small writing, so keep it dark enough to read.
-
-### Browser tab icon {#tab-icon}
-
-The template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names.
-
-### Custom domain {#custom-domain}
-
-If you want your site at `yourname.com` instead of the default GitHub URL:
-
-1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
-2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
-3. In your domain registrar's DNS settings, add these four A records and one CNAME:
-
-| Type | Host | Value |
-|---|---|---|
-| A Record | @ | 185.199.108.153 |
-| A Record | @ | 185.199.109.153 |
-| A Record | @ | 185.199.110.153 |
-| A Record | @ | 185.199.111.153 |
-| CNAME Record | www | yourgithubusername.github.io |
-
-4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
-
-This is often ready within an hour, but DNS changes can take up to 24 hours. If your site shows as insecure, the certificate probably isn't ready yet. The **Enforce HTTPS** box becomes available once it is.
-
-------------------------------------------------------------------------
-
 ## Behind the scenes
 
 ### Visitor counts {#visitor-counts}
@@ -350,5 +210,5 @@ This helps search engines describe you, and adds a preview when someone shares y
 ------------------------------------------------------------------------
 
 ::: about-section
-Still setting up? [Go back to the setup guide →](template.qmd){.about-link}
+Want another page or dropdown menu? [See how to add one →](design.qmd#add-a-page){.about-link}
 :::

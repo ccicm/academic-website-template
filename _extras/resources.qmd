@@ -3,6 +3,14 @@ title: "Resources"
 page-layout: full
 ---
 
+:::: {.content-visible when-meta="setup-notes"}
+::: setup-note
+**Setup note: Resources**
+
+Change the headings to suit whoever your links are for. In each card under **Key papers**, `data-citation` holds the reference that the button copies.
+:::
+::::
+
 ::: page-header
 # Resources
 :::

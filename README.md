@@ -2,9 +2,11 @@
 
 A free, professional academic website built with Quarto and hosted on GitHub Pages. No coding experience required.
 
-**[→ Full setup guide](https://ccicm.github.io/academic-website-template/template.html)**
+**[→ 1. Get online](https://ccicm.github.io/academic-website-template/template.html)** (the technical part)
 
-**[→ Extras you can add](https://ccicm.github.io/academic-website-template/extras.html)**
+**[→ 2. Make it yours](https://ccicm.github.io/academic-website-template/design.html)** (your words, menu, and colours)
+
+**[→ 3. Add extras](https://ccicm.github.io/academic-website-template/extras.html)**
 
 **[→ See the live demo](https://ccicm.github.io/academic-website-template)**
 
@@ -42,7 +44,7 @@ Your site will be live at `https://yourgithubusername.github.io/your-repo-name` 
 
 Clone or download the repo, edit the `.qmd` files with your own details, then push. The site updates automatically.
 
-> See the [full setup guide](https://ccicm.github.io/academic-website-template/template.html) for step-by-step instructions, and [extras](https://ccicm.github.io/academic-website-template/extras.html) for connecting your ORCID, setting up the contact form, and using a custom domain.
+> Each page has a setup note at the top with its own instructions. See [Get online](https://ccicm.github.io/academic-website-template/template.html) for the full steps, including previewing your site and using a custom domain.
 
 ---
 
@@ -57,54 +59,11 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | `pages/projects.qmd` | Optional projects page — remove from `_quarto.yml` if not needed |
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
 | `_quarto.yml` | Site title, menu, colourway, and links to your profiles |
-| `template.qmd`, `extras.qmd` | The setup guide — delete them, and the Setup guide menu in `_quarto.yml`, when you're finished |
+| `template.qmd`, `design.qmd`, `extras.qmd` | The setup guide — see [When you're finished](https://ccicm.github.io/academic-website-template/design.html#finish) |
 | `_extras/` | Optional pages and sections, off until you use them |
 | `styles.css` | Colours and fonts — pick a colourway in `_quarto.yml` instead, or edit the four colours at the top |
 | `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
 | `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png` | The browser tab icon |
-
----
-
-## Connecting your ORCID
-
-Open `pages/publications.qmd` and update these two lines:
-
-```js
-const ORCID_ID    = 'YOUR-ORCID-ID';     // e.g. '0000-0000-0000-0000'
-const SCHOLAR_URL = 'https://scholar.google.com/citations?user=YOURID';
-```
-
-Make sure your ORCID profile is set to public. Publications update automatically on every page load — no manual list to maintain.
-
----
-
-## Setting up the contact form
-
-1. Get a free access key at [web3forms.com](https://web3forms.com)
-2. Open `pages/contact.qmd` and replace `YOUR-ACCESS-KEY`:
-
-```html
-<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
-```
-
----
-
-## Changing colours
-
-The template comes with four colourways. To pick one, open `_quarto.yml` and change `navy` in this line to another name:
-
-```js
-var siteColours = 'navy';
-```
-
-| Name | Colours |
-|---|---|
-| `navy` | Navy and amber |
-| `teal` | Slate and teal |
-| `plum` | Plum and coral |
-| `charcoal` | Charcoal and blue |
-
-To use your own colours, see [Your own colours](https://ccicm.github.io/academic-website-template/extras.html#own-colours).
 
 ---
 
