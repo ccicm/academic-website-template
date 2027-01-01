@@ -29,7 +29,7 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 
 **Step 1 — Get the template**
 
-Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have GitHub Pro (free accounts can only publish a site from a public repository). Students can get Pro for free through [GitHub Education](https://education.github.com/pack).
+Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have a paid plan or student benefits (free accounts can only publish a site from a public repository). Students can apply for free [GitHub Education benefits](https://education.github.com/pack).
 
 **Step 2 — Enable GitHub Pages**
 
