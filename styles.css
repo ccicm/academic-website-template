@@ -718,5 +718,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 @media (max-width: 680px) {
   main.content a, main.content code:not(.sourceCode) { overflow-wrap: anywhere; }
   main.content table { font-size: 0.75rem; }
-  main.content th, main.content td { padding: 0.4rem 0.25rem; overflow-wrap: anywhere; }
+  main.content th, main.content td { padding: 0.4rem 0.2rem; overflow-wrap: break-word; }
+  main.content th code, main.content td code:not(.sourceCode) { font-size: 0.62rem; padding: 0.1rem; overflow-wrap: normal; white-space: normal; }
 }
