@@ -53,18 +53,10 @@ format:
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var s = getComputedStyle(document.documentElement);
-          window.CCM_COLORS = {
-            navy:      s.getPropertyValue('--navy').trim()       || '#1e3a2a',
-            navyLight: s.getPropertyValue('--navy-light').trim() || '#2a5040',
-            accent:    s.getPropertyValue('--accent').trim()     || '#c05a4a',
-            bg:        s.getPropertyValue('--bg').trim()         || '#f8f7f5',
-            bgCard:    s.getPropertyValue('--bg-card').trim()    || '#ffffff',
-            textMuted: s.getPropertyValue('--text-muted').trim() || '#5c5c5c',
-            border:    s.getPropertyValue('--border').trim()     || '#e4e1da',
-            tagBg:     s.getPropertyValue('--tag-bg').trim()     || '#eef2f8',
-            radius:    s.getPropertyValue('--radius').trim()     || '12px',
-          };
-        });
+        // COLOURS: change navy to teal, plum or charcoal
+        var siteColours = 'navy';
+        var keptColours = siteColours;
+        // Lets you try the buttons in the setup guide. They only last until the tab is closed
+        try { var tried = (sessionStorage.getItem('tryColours') || '').split('>'); if (tried[0] === keptColours && tried[1]) siteColours = tried[1]; } catch (e) {}
+        document.documentElement.dataset.colours = siteColours;
         </script>

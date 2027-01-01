@@ -15,6 +15,7 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 - **Live publications** — syncs automatically from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads
 - **Contact form** — powered by Web3Forms, no backend required
 - **Progress tracker** — an interactive timeline for a PhD or other long project
+- **Four colourways** to choose from, or use your own
 - Automatic deployment — push a change, site updates within 2 minutes
 - Free hosting via GitHub Pages
 - Optional custom domain (e.g. `yourname.com`)
@@ -54,9 +55,9 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | `pages/projects.qmd` | Optional projects page — remove from `_quarto.yml` if not needed |
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
 | `data/timeline.json` | Progress tracker — rows, activities, quarters, milestones |
-| `_quarto.yml` | Site title, menu, and links to your profiles |
+| `_quarto.yml` | Site title, menu, colourway, and links to your profiles |
 | `template.qmd` | The setup guide — delete it, and its menu link in `_quarto.yml`, when you're finished with it |
-| `styles.css` | Colours and fonts — edit the four colours at the top |
+| `styles.css` | Colours and fonts — pick a colourway in `_quarto.yml` instead, or edit the four colours at the top |
 | `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
 | `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png` | The browser tab icon |
 | `pages/reading-list.qmd`, `data/reading.json` | Optional reading list page |
@@ -89,23 +90,29 @@ Make sure your ORCID profile is set to public. Publications update automatically
 
 ## Changing colours
 
-Open `styles.css` and edit the four colours at the top:
+The template comes with four colourways. To pick one, open `_quarto.yml` and change `navy` in this line to another name:
 
-```css
---navy:        #1e3a2a;   /* main colour: headings, buttons, navbar */
---navy-light:  #2a5040;   /* a little lighter, for when the mouse is over a button */
---accent:      #c05a4a;   /* highlights and lines */
---accent-text: #b04e3f;   /* a darker accent, so small text is easy to read */
+```js
+var siteColours = 'navy';
 ```
 
-Any hex colour works. Some examples:
+| Name | Colours |
+|---|---|
+| `navy` | Navy and amber |
+| `teal` | Slate and teal |
+| `plum` | Plum and coral |
+| `charcoal` | Charcoal and blue |
 
-| Palette | `--navy` | `--navy-light` | `--accent` | `--accent-text` |
-|---|---|---|---|---|
-| Deep green & terracotta (default) | `#1e3a2a` | `#2a5040` | `#c05a4a` | `#b04e3f` |
-| Navy & amber | `#1a2e4a` | `#31435c` | `#c8922a` | `#8c661d` |
-| Slate & teal | `#1a2a3a` | `#313f4e` | `#2a8a7a` | `#1d6155` |
-| Plum & coral | `#3a1a3a` | `#4e314e` | `#c8522a` | `#8c391d` |
+To use your own colours, leave that line as `navy`, then open `styles.css` and edit these four near the top:
+
+```css
+--navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c8922a;   /* highlights and lines */
+--accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
+```
+
+`--accent-text` is used for small writing, so keep it dark enough to read.
 
 ---
 

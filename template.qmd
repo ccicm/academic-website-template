@@ -29,6 +29,35 @@ This is the template and setup I used to build this site. It's free, requires no
 
 ------------------------------------------------------------------------
 
+## Try a colourway {#try-a-colourway}
+
+Pick one, then look around the site. This is only a preview for you. [Here's how to keep one](#optional-change-the-colours).
+
+```{=html}
+<div class="colour-picker" role="group" aria-label="Colourways">
+  <button type="button" class="colour-btn" data-pick="navy" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2e4a 50%,#c8922a 50%)"></span>Navy</button>
+  <button type="button" class="colour-btn" data-pick="teal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2a3a 50%,#2a8a7a 50%)"></span>Teal</button>
+  <button type="button" class="colour-btn" data-pick="plum" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#3a1a3a 50%,#c8522a 50%)"></span>Plum</button>
+  <button type="button" class="colour-btn" data-pick="charcoal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#2a2d34 50%,#3f78c4 50%)"></span>Charcoal</button>
+</div>
+<script>
+(function() {
+  var buttons = document.querySelectorAll('.colour-btn'), root = document.documentElement;
+  function show() { buttons.forEach(function(b) { b.setAttribute('aria-pressed', b.dataset.pick === root.dataset.colours); }); }
+  buttons.forEach(function(b) {
+    b.addEventListener('click', function() {
+      root.dataset.colours = b.dataset.pick;
+      try { sessionStorage.setItem('tryColours', keptColours + '>' + b.dataset.pick); } catch (e) {}
+      show();
+    });
+  });
+  show();
+})();
+</script>
+```
+
+------------------------------------------------------------------------
+
 ## What you'll end up with
 
 A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
@@ -249,23 +278,29 @@ Your site will rebuild automatically and be live within about 2 minutes. Check t
 
 ## Optional: Change the colours
 
-Open `styles.css` and find these four colours near the top:
+Use the buttons at the top of this guide to try each colourway around the site. To keep one, open `_quarto.yml` and change `navy` in this line to another name:
 
-```css
---navy:        #1e3a2a;   /* main colour: headings, buttons, navbar */
---navy-light:  #2a5040;   /* a little lighter, for when the mouse is over a button */
---accent:      #c05a4a;   /* highlights and lines */
---accent-text: #b04e3f;   /* a darker accent, so small text is easy to read */
+```js
+var siteColours = 'navy';
 ```
 
-Replace the colour codes with any you like. `--accent-text` is used for small writing, so keep it dark enough to read. A few sets that work:
+| Name | Colours |
+|---|---|
+| `navy` | Navy and amber |
+| `teal` | Slate and teal |
+| `plum` | Plum and coral |
+| `charcoal` | Charcoal and blue |
 
-| Palette | `--navy` | `--navy-light` | `--accent` | `--accent-text` |
-|---|---|---|---|---|
-| Deep green & terracotta (default) | `#1e3a2a` | `#2a5040` | `#c05a4a` | `#b04e3f` |
-| Navy & amber | `#1a2e4a` | `#31435c` | `#c8922a` | `#8c661d` |
-| Slate & teal | `#1a2a3a` | `#313f4e` | `#2a8a7a` | `#1d6155` |
-| Plum & coral | `#3a1a3a` | `#4e314e` | `#c8522a` | `#8c391d` |
+To use your own colours, leave that line as `navy`, then open `styles.css` and edit these four near the top:
+
+```css
+--navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c8922a;   /* highlights and lines */
+--accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
+```
+
+`--accent-text` is used for small writing, so keep it dark enough to read.
 
 ------------------------------------------------------------------------
 
