@@ -350,10 +350,22 @@ This helps search engines describe you, and adds a preview when someone shares y
 function openExtra() {
   var target = location.hash && document.getElementById(location.hash.slice(1));
   var extra = target && target.closest('details');
-  if (extra) { extra.open = true; target.scrollIntoView(); }
+  if (extra) {
+    extra.open = true;
+    // Waits for the page to finish its own scrolling first
+    setTimeout(function() { target.scrollIntoView({ behavior: 'instant' }); }, 100);
+  }
 }
 window.addEventListener('load', openExtra);
 window.addEventListener('hashchange', openExtra);
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href^="#"]');
+  var target = link && document.getElementById(link.hash.slice(1));
+  if (!target || !target.closest('details')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (location.hash === link.hash) openExtra(); else location.hash = link.hash;
+}, true);
 </script>
 ```
 
