@@ -91,7 +91,7 @@ Write a paragraph describing your current research focus. What questions are you
 
     let data;
     try {
-      const res = await fetch('/data/timeline.json');
+      const res = await fetch('../data/timeline.json');
       if (!res.ok) throw new Error();
       data = await res.json();
     } catch {
@@ -622,7 +622,7 @@ Papers you've read recently — collaborator work, methodological references, an
 
   let entries = [];
   try {
-    const res = await fetch('/data/reading.json');
+    const res = await fetch('../data/reading.json');
     if (!res.ok) throw new Error();
     entries = await res.json();
   } catch {

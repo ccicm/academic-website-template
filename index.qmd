@@ -85,7 +85,7 @@ Write 2–3 sentences here describing your current research area or project. Thi
 
   let entries = [];
   try {
-    const res = await fetch('/data/reading.json');
+    const res = await fetch('data/reading.json');
     if (!res.ok) throw new Error();
     entries = await res.json();
   } catch {
