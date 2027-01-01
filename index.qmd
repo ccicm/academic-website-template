@@ -25,7 +25,7 @@ A brief bio about you and your work. Describe your role, institution, and resear
 <!-- Replace the placeholder below with your own photo:
      1. Add your photo to the images/ folder (e.g. images/profile.jpg)
      2. Remove the <div> block and uncomment the line below it -->
-<div class="profile-img profile-placeholder" aria-label="Profile photo placeholder"></div>
+<div class="profile-img profile-placeholder" role="img" aria-label="Profile photo placeholder"></div>
 <!-- <img src="images/profile.jpg" alt="Your Name" class="profile-img"> -->
 ```
 :::
@@ -71,7 +71,7 @@ Write 2–3 sentences here describing your current research area or project. Thi
 
 ```{=html}
 <div id="home-reading-list"><p style="font-size:0.9rem;color:var(--text-muted);">Loading…</p></div>
-<p style="margin-top:0.75rem;"><a href="pages/research.html#recent-reading" style="font-size:0.875rem;font-weight:600;color:var(--accent);text-decoration:none;">View all →</a></p>
+<p style="margin-top:0.75rem;"><a href="pages/research.html#recent-reading" style="font-size:0.875rem;font-weight:600;color:var(--accent-text);text-decoration:none;">View all →</a></p>
 
 <script>
 (async function() {
