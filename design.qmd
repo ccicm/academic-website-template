@@ -1,0 +1,124 @@
+---
+title: "Make it yours"
+page-layout: full
+---
+
+::: page-header
+# Make it yours
+:::
+
+This page is about what your site says and how it looks. The pages are a starting shell, so rename, rearrange, or delete anything. If your site isn't online yet, [start here](template.qmd).
+
+::: jump-nav
+[Fill in your pages](#fill-in){.jump-link}
+[Names and menu](#menu){.jump-link}
+[Add a page](#add-a-page){.jump-link}
+[Dropdown menus](#dropdown){.jump-link}
+[Colours](#colours){.jump-link}
+[Tab icon](#tab-icon){.jump-link}
+[When you're finished](#finish){.jump-link}
+:::
+
+------------------------------------------------------------------------
+
+## Fill in your pages {#fill-in}
+
+The instructions are on the pages themselves. Each page has a **Setup note** at the top that says which file to open and what to change, and the placeholder text shows what goes where.
+
+[Start on the Home page →](index.qmd){.hero-btn .btn-primary}
+
+------------------------------------------------------------------------
+
+## Names and menu {#menu}
+
+Your name, the page names, and your profile links are all in `_quarto.yml`.
+
+- **Your name:** change `title: "Your Name"`
+- **Profile links:** change the addresses under `right:`, and delete any you don't use
+- **Rename a page:** change its `text:`, then change the `title` and heading at the top of its file. Leave the file name as it is, so links to the page keep working
+- **Delete a page:** delete its file and its two lines in `_quarto.yml`, then remove any buttons that link to it
+
+### Add a page {#add-a-page}
+
+1. Put the page's file in the `pages` folder. Move a ready-made one out of `_extras` (`teaching.qmd`, `resources.qmd`, or the whole `writing` folder for a blog), or copy a page you already have and give the file a new name
+2. In `_quarto.yml`, add the file and the name you want in the menu:
+
+```yaml
+      - href: pages/teaching.qmd
+        text: Teaching
+```
+
+3. Open the file, and change the `title` and heading at the top to match
+
+The ready-made pages already have their lines under **More**. To turn them on, delete the `# ` at the start of each line.
+
+### Make a dropdown menu {#dropdown}
+
+**More** is a dropdown. Change the word `More` to rename it, or copy this to make another one. Each page goes under `menu:`, and the spaces at the start of each line matter:
+
+```yaml
+      - text: More
+        menu:
+          - href: pages/history.qmd
+            text: Education & Experience
+          - href: pages/teaching.qmd
+            text: Teaching
+```
+
+A dropdown can't be empty, or your site won't build. If you take every page out of one, put `# ` in front of its `- text:` and `menu:` lines too.
+
+------------------------------------------------------------------------
+
+## Colours {#colours}
+
+Pick one, then look around the site. This is only a preview for you. To keep one, open `_quarto.yml` and change `navy` in the line `var siteColours = 'navy';` to `teal`, `plum` or `charcoal`.
+
+```{=html}
+<div class="colour-picker" role="group" aria-label="Colourways">
+  <button type="button" class="colour-btn" data-pick="navy" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2e4a 50%,#c8922a 50%)"></span>Navy</button>
+  <button type="button" class="colour-btn" data-pick="teal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2a3a 50%,#2a8a7a 50%)"></span>Teal</button>
+  <button type="button" class="colour-btn" data-pick="plum" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#3a1a3a 50%,#c8522a 50%)"></span>Plum</button>
+  <button type="button" class="colour-btn" data-pick="charcoal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#2a2d34 50%,#3f78c4 50%)"></span>Charcoal</button>
+</div>
+<script>
+(function() {
+  var buttons = document.querySelectorAll('.colour-btn'), root = document.documentElement;
+  function show() { buttons.forEach(function(b) { b.setAttribute('aria-pressed', b.dataset.pick === root.dataset.colours); }); }
+  buttons.forEach(function(b) {
+    b.addEventListener('click', function() {
+      root.dataset.colours = b.dataset.pick;
+      try { sessionStorage.setItem('tryColours', keptColours + '>' + b.dataset.pick); } catch (e) {}
+      show();
+    });
+  });
+  show();
+})();
+</script>
+```
+
+### Your own colours {#own-colours}
+
+Leave `var siteColours = 'navy';` in `_quarto.yml` as it is, then open `styles.css` and edit these four near the top:
+
+```css
+--navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c8922a;   /* highlights and lines */
+--accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
+```
+
+`--accent-text` is used for small writing, so keep it dark enough to read.
+
+## Browser tab icon {#tab-icon}
+
+The template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names.
+
+------------------------------------------------------------------------
+
+## When you're finished {#finish}
+
+1. In `_quarto.yml`, change `setup-notes: true` to `setup-notes: false`. Every setup note disappears from your site
+2. In the same file, delete the `Setup guide` menu (eight lines)
+3. Delete `template.qmd`, `design.qmd`, and `extras.qmd`
+
+[Add extras →](extras.qmd){.about-link}

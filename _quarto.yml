@@ -4,6 +4,9 @@ project:
   resources:
     - data/
 
+# The setup notes at the top of each page. Change to false when you're finished
+setup-notes: true
+
 website:
   title: "Your Name"
   favicon: favicon.ico
@@ -42,9 +45,11 @@ website:
       - text: Setup guide
         menu:
           - href: template.qmd
-            text: Set up your site
+            text: 1. Get online
+          - href: design.qmd
+            text: 2. Make it yours
           - href: extras.qmd
-            text: Add extras
+            text: 3. Add extras
     right:
       - text: ORCID ↗
         href: https://orcid.org/YOUR-ORCID-ID

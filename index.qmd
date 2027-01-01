@@ -3,6 +3,21 @@ title: "Your Name"
 page-layout: full
 ---
 
+:::: {.content-visible when-meta="setup-notes"}
+::: setup-note
+**Setup note: Home**
+
+Everything on this page is in `index.qmd`. Open it and replace the words with your own.
+
+1. **Your name, tags, and bio** are at the top
+2. **Buttons:** point them at the pages you most want people to open
+3. **Photo:** put yours in the `images` folder and name it `profile.jpg`. In `index.qmd`, delete the line starting `<div class="profile-img`, then take the `<!--` and `-->` off the line below it and put your name in `alt`
+4. **Featured cards:** change these whenever you have something new
+
+[Next: Research →](pages/research.qmd)
+:::
+::::
+
 ::: hero-wrapper
 ::: hero-text
 # Your Name
@@ -12,7 +27,7 @@ page-layout: full
 :::
 
 ::: hero-bio
-A brief bio about you and your work. Describe your role, institution, and research interests in 2–3 sentences. This appears on the home page beneath your name.
+Two or three sentences about you: what you do, where you work, and what you study.
 :::
 
 ::: hero-links
