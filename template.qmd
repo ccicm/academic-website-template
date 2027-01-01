@@ -1,5 +1,6 @@
 ---
 title: ""
+pagetitle: "Setup guide"
 page-layout: full
 ---
 

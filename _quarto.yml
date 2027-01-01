@@ -23,6 +23,10 @@ website:
       - text: LinkedIn
         href: https://www.linkedin.com/in/yourlinkedinhandle
 
+# The language your site is written in, so screen readers pronounce it properly.
+# Change it if you need to, e.g. en-AU, en-US, fr or de.
+lang: en
+
 format:
   html:
     theme: cosmo

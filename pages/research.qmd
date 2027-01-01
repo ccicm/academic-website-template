@@ -1,5 +1,6 @@
 ---
 title: ""
+pagetitle: "Research & Publications"
 page-layout: full
 engine: markdown
 ---
@@ -44,8 +45,10 @@ Write a paragraph describing your current research focus. What questions are you
 <script>
 (function() {
   const TOTAL_QS = 16;
-  const PAPER_COLORS = { 1: '#2d7a4f', 2: 'var(--accent)', 3: 'var(--navy)', 0: 'var(--text-muted)' };
+  const PAPER_COLORS = { 1: '#2d7a4f', 2: 'var(--accent-text)', 3: 'var(--navy)', 0: 'var(--text-muted)' };
   const STATUS_COLORS = { done: '#2d7a4f', wip: '#c05a4a', todo: '#6b6560', goal: '#2d7aee' };
+
+  const STATUS_WORDS = { done: 'Completed', wip: 'In progress', todo: 'Not started', goal: 'Goal' };
 
   function overallStatus(statuses) {
     const vals = Object.values(statuses);
@@ -137,7 +140,7 @@ Write a paragraph describing your current research focus. What questions are you
             <div class="tl-paper-title">${paper.title}</div>
           </div>
           <div class="tl-paper-right">
-            <span class="tl-paper-frac">${completed}/${total}</span>
+            <span class="tl-paper-frac"><span aria-hidden="true">${completed}/${total}</span><span class="sr-only">${completed} of ${total} activities completed</span></span>
             <div class="tl-paper-progress" style="background:color-mix(in srgb, ${color} 15%, transparent);">
               <div class="tl-paper-progress-fill" style="width:${pct}%;background:${color};"></div>
             </div>
@@ -174,7 +177,7 @@ Write a paragraph describing your current research focus. What questions are you
 
         const label = document.createElement('div');
         label.className = 'tl-activity-label' + (os === 'done' ? ' is-done' : '');
-        label.innerHTML = dotSvg(os, 7) + ' ' + act.desc;
+        label.innerHTML = dotSvg(os, 7) + ' <span>' + act.desc + '<span class="sr-only"> (' + STATUS_WORDS[os] + ')</span></span>';
 
         const cell = document.createElement('div');
         cell.className = 'tl-gantt-cell';
@@ -198,9 +201,18 @@ Write a paragraph describing your current research focus. What questions are you
 
       section.appendChild(activitiesDiv);
 
+      // Works with a keyboard as well as a mouse
+      header.setAttribute('role', 'button');
+      header.tabIndex = 0;
+      header.setAttribute('aria-expanded', 'false');
+      header.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+      });
+
       header.addEventListener('click', () => {
         const open = activitiesDiv.style.display !== 'none';
         activitiesDiv.style.display = open ? 'none' : 'block';
+        header.setAttribute('aria-expanded', String(!open));
         header.classList.toggle('expanded', !open);
         header.querySelector('.tl-chevron').classList.toggle('open', !open);
       });
@@ -313,7 +325,7 @@ Brief description of this paper — its aim, methods, and what it contributes.
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 2rem 0 0.75rem 0;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--border);
@@ -352,14 +364,14 @@ Brief description of this paper — its aim, methods, and what it contributes.
   background-position: left bottom;
   transition: background-size 0.25s ease, color 0.15s;
 }
-.pub-title-link:hover { color: var(--accent) !important; background-size: 100% 1px; }
+.pub-title-link:hover { color: var(--accent-text) !important; background-size: 100% 1px; }
 .pub-journal-link {
   display: inline; font-size: 0.82rem;
   color: var(--text-muted) !important; font-style: italic;
   font-weight: 400; font-family: 'Plus Jakarta Sans', sans-serif;
   text-decoration: none !important; transition: color 0.15s;
 }
-.pub-journal-link:hover { color: var(--accent) !important; }
+.pub-journal-link:hover { color: var(--accent-text) !important; }
 .pub-meta-row {
   display: flex; align-items: center;
   gap: 0.6rem; margin-top: 0.4rem; flex-wrap: wrap;
@@ -480,7 +492,7 @@ function getBookSvg() { const c = (window.CCM_COLORS && window.CCM_COLORS.accent
 
 function pubIconHtml(doi) {
   const domain = doi ? (DOI_DOMAINS[doi.split('/')[0]] || null) : null;
-  if (domain) return `<img class="pub-favicon" src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" alt="${domain}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="pub-favicon-fallback" style="display:none;">${getBookSvg()}</div>`;
+  if (domain) return `<img class="pub-favicon" src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="pub-favicon-fallback" style="display:none;">${getBookSvg()}</div>`;
   return `<div class="pub-favicon-fallback">${getBookSvg()}</div>`;
 }
 
