@@ -143,6 +143,8 @@ The template is a starting shell. Rename pages, delete them, move sections aroun
 | Contact | `pages/contact.qmd` | A contact form |
 | Menu | `_quarto.yml` | Your name, the page names, and your profile links |
 
+**Add a page or dropdown menu:** see [Add a page](extras.qmd#add-a-page).
+
 **Rename a page:** change its name in `_quarto.yml`, then change the `title` and heading at the top of its file. Leave the file name as it is, so links to the page keep working.
 
 **Delete a page:** delete its file and its two lines in `_quarto.yml`, then remove any buttons that link to it.

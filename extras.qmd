@@ -15,9 +15,8 @@ Everything here is optional, and nothing depends on anything else. Get your [sit
 | [Contact form](#contact-form) | Messages sent to your email | A free Web3Forms key |
 | [Your photo](#photo) | Your photo on the home page | A photo |
 | [Preview](#preview) | See changes before you publish them | RStudio and Quarto |
-| [Teaching](#teaching) | A page for units, supervision, and materials | Nothing |
-| [Writing](#writing) | A blog | Nothing |
-| [Resources](#resources) | A page of useful links and key papers | Nothing |
+| [More pages](#add-a-page) | Teaching, a blog, resources, or your own page | Nothing |
+| [Dropdown menus](#dropdown) | Pages grouped under one menu item | Nothing |
 | [Reading list](#reading-list) | Papers you recommend | Nothing |
 | [Home page cards](#home-page-cards) | An upcoming talk, or your latest post | Nothing |
 | [Progress tracker](#progress-tracker) | A timeline for a PhD or other long project | Nothing |
@@ -101,33 +100,32 @@ A browser window will open showing your site. It updates live as you edit and sa
 
 ## Pages
 
-### Teaching {#teaching}
+### Add a page {#add-a-page}
 
-1. Move `_extras/teaching.qmd` into the `pages` folder
-2. In `_quarto.yml`, find the two **Teaching** lines under `EXTRA pages`, and delete the `# ` at the start of each
-3. Edit `pages/teaching.qmd`
+1. Put the page's file in the `pages` folder. Move a ready-made one out of `_extras` (`teaching.qmd`, `resources.qmd`, or the whole `writing` folder for a blog), or copy a page you already have and give the file a new name
+2. In `_quarto.yml`, add the file and the name you want in the menu:
 
-**Layout:** how you teach in two or three sentences, then units grouped by university, then supervision. If you have a lot of units, list the ones most relevant to the work you want next.
+```yaml
+      - href: pages/teaching.qmd
+        text: Teaching
+```
 
-### Writing {#writing}
+3. Open the file, and change the `title` and heading at the top to match
 
-1. Move the whole `_extras/writing` folder into the `pages` folder
-2. In `_quarto.yml`, find the two **Writing** lines under `EXTRA pages`, and delete the `# ` at the start of each
-3. Edit `pages/writing/first-post.qmd`
+The ready-made pages already have their lines under **More**, so you can turn those on instead.
 
-To write another post, copy `first-post.qmd`, rename the copy, and change the title, date, and summary at the top. The list updates by itself.
+### Make a dropdown menu {#dropdown}
 
-**Layout:** put your main point first, use a heading for each idea, and finish with references if you have them.
+**More** is a dropdown. Change the word `More` to rename it, or copy this to make another one. Each page goes under `menu:`, and the spaces at the start of each line matter:
 
-### Resources {#resources}
-
-1. Move `_extras/resources.qmd` into the `pages` folder
-2. In `_quarto.yml`, find the two **Resources** lines under `EXTRA pages`, and delete the `# ` at the start of each
-3. Edit `pages/resources.qmd`
-
-**Layout:** group links by who they're for, with one line on each. The cards at the bottom are for a few key papers, and the button copies whatever reference you put in `data-citation`.
-
-If people in distress might use the page, put crisis numbers for your country at the top.
+```yaml
+      - text: More
+        menu:
+          - href: pages/history.qmd
+            text: Education & Experience
+          - href: pages/teaching.qmd
+            text: Teaching
+```
 
 ### Reading list {#reading-list}
 
