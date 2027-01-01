@@ -11,18 +11,14 @@ page-layout: full
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. This page covers the key pages. When those are done, you can [add extras](extras.qmd) such as a blog, a reading list, a progress tracker, or your own web address.
+This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. Five steps get your site online. After that, [add extras](extras.qmd) in any order, such as your ORCID publications, a contact form, a blog, or your own web address.
 
 ::: jump-nav
 [1. Get the template](#step-1){.jump-link}
 [2. Turn on the site](#step-2){.jump-link}
 [3. Download it](#step-3){.jump-link}
-[4. Edit your content](#step-4){.jump-link}
-[5. Publications](#step-5){.jump-link}
-[6. Contact form](#step-6){.jump-link}
-[7. Photo](#step-7){.jump-link}
-[8. Preview](#step-8){.jump-link}
-[9. Publish](#step-9){.jump-link}
+[4. Make it yours](#step-4){.jump-link}
+[5. Publish](#step-5){.jump-link}
 [Add extras](extras.qmd){.jump-link}
 [Troubleshooting](#troubleshooting){.jump-link}
 :::
@@ -133,140 +129,31 @@ You'll see all the site files in the **Files** tab in RStudio.
 
 ------------------------------------------------------------------------
 
-## Step 4 — Edit your content {#step-4}
+## Step 4 — Make it yours {#step-4}
 
-All the content lives in `.qmd` files — plain text files with a little formatting syntax. Replace the placeholder text with your own. Here's each key page, what goes where, and why it's in that order.
+The template is a starting shell. Rename pages, delete them, move sections around, or add your own. Each page is a `.qmd` file, which is plain text with a little formatting. Open one and replace the placeholder text.
 
-### Home {#layout-home}
+| Page | File | What it's for |
+|---|---|---|
+| Home | `index.qmd` | Who you are and where to go next. Two or three sentences is plenty |
+| Research | `pages/research.qmd` | Your focus in plain language, then a card for each paper or project |
+| Publications | `pages/publications.qmd` | Your papers, loaded from ORCID |
+| Projects | `pages/projects.qmd` | Software, tools, datasets, and side projects |
+| Education & Experience | `pages/history.qmd` | Your CV, newest first |
+| Contact | `pages/contact.qmd` | A contact form |
+| Menu | `_quarto.yml` | Your name, the page names, and your profile links |
 
-`index.qmd` — someone should know who you are and where to go next within a few seconds.
+**Rename a page:** change its name in `_quarto.yml`, then change the `title` and heading at the top of its file. Leave the file name as it is, so links to the page keep working.
 
-1. **Your name**, then two or three **tags** for your roles. Keep each tag to a few words
-2. **Bio** — two or three sentences: what you are, what you study, and why it matters. Leave the detail for the other pages
-3. **Three buttons** — the pages you most want people to open. The first one is filled in, so make it the main one
-4. **Photo** (see [Step 7](#step-7))
-5. **Featured** — two cards: what you're working on now, and your latest paper. Update these whenever something changes
+**Delete a page:** delete its file and its two lines in `_quarto.yml`, then remove any buttons that link to it.
 
-### Research {#layout-research}
+The **More** menu can't be empty, or your site won't build. If you delete Education & Experience and nothing else is in that menu, put `# ` in front of `- text: More` and the `menu:` line under it. Take them out again when you add a page there.
 
-`pages/research.qmd` — the big picture first, then the pieces.
-
-1. **One or two sentences** under the heading that sum up your research
-2. **Current research focus** — one paragraph in plain language: the question, the methods, and who it's about
-3. **Papers or projects** — one card each, with a badge for how far along it is. Two sentences per card is plenty
-4. **Supervisory team** — names that link to their profiles
-
-If your papers are under blind review, describe the topic without giving the full title.
-
-### Publications {#layout-publications}
-
-`pages/publications.qmd` — your papers, and proof they're yours.
-
-1. **One sentence** on what you publish about
-2. **Journal articles** — these load from ORCID (see [Step 5](#step-5)), newest first
-3. **Peer review** — the journals you review for. Remove it if there aren't any yet
-4. **Find me online** — links to your profiles, beside the list. Delete any you don't use
-
-No publications yet? Delete this page for now and add it back later.
-
-### Projects {#layout-projects}
-
-`pages/projects.qmd` — software, tools, datasets, and side projects.
-
-Each card has a **badge** (Live, In progress, or Planned), a **title**, **two sentences** on what it does and who it's for, a few **tags**, and **links**. Put the most finished project first. Copy a card to add another.
-
-### Education & Experience {#layout-history}
-
-`pages/history.qmd` — your CV as a web page.
-
-Newest first in every section. Each entry has a role, dates, an organisation, and a short description. Copy an entry to add more, and delete any section that doesn't apply.
-
-### Contact {#layout-contact}
-
-`pages/contact.qmd` — people pick a reason, then the form opens (see [Step 6](#step-6)). Two to four reasons is enough.
-
-### Menu {#layout-menu}
-
-`_quarto.yml` — change `title` to your name, and update the profile links under `right:`. The menu is in order of importance: research, publications, and projects come first, and everything else sits under **More**.
-
-**To remove a page:** delete its file, then delete its two lines in `_quarto.yml`. Also remove any buttons that link to it.
-
-**To add a page:** see [Add extras](extras.qmd).
-
-### This guide {#remove-guide}
-
-When you're finished with it, delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`
+**Before you share your site:** the Publications and Contact pages need [your ORCID](extras.qmd#orcid) and [a form key](extras.qmd#contact-form) to work. Each takes a few minutes, or you can delete those pages. There's also a spot for [your photo](extras.qmd#photo) on the home page.
 
 ------------------------------------------------------------------------
 
-## Step 5 — Connect your ORCID {#step-5}
-
-The Publications page loads live from ORCID — no manual list to maintain. To connect your own profile:
-
-1. Make sure your ORCID profile is set to **public** and your works are added at [orcid.org](https://orcid.org)
-2. Open `pages/publications.qmd` and find these two lines:
-
-```js
-const ORCID_ID    = 'YOUR-ORCID-ID';
-const SCHOLAR_URL = 'https://scholar.google.com/citations?user=YOURID';
-```
-
-3. Replace `YOUR-ORCID-ID` with your own ORCID (the 16-digit number from your ORCID profile URL, e.g. `0000-0000-0000-0000`)
-4. Replace the Scholar URL with your own Google Scholar profile URL
-
-The page will now show your 6 most recent publications, each with a journal favicon, linked journal name, Copy APA 7 button, and Download RIS button. A "View all on Google Scholar" link appears at the bottom.
-
-**Note:** If your ORCID profile is empty or private, the publications block will show a fallback message. You can verify your ORCID is public by visiting `https://pub.orcid.org/v3.0/YOUR-ORCID-ID/works` in a browser — if it returns data, the page will load correctly.
-
-------------------------------------------------------------------------
-
-## Step 6 — Set up the contact form {#step-6}
-
-The contact page uses [Web3Forms](https://web3forms.com) to receive messages without any backend or server.
-
-1. Go to [web3forms.com](https://web3forms.com) and enter your email address to get a free access key
-2. Open `pages/contact.qmd` and find this line:
-
-```html
-<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
-```
-
-3. Replace `YOUR-ACCESS-KEY` with the key from Web3Forms
-
-Submissions will be delivered to the email address you registered with Web3Forms.
-
-------------------------------------------------------------------------
-
-## Step 7 — Add your photo {#step-7}
-
-1. Find a headshot photo (square or portrait crops work best)
-2. Rename it `profile.jpg` (or any name you like)
-3. Put it in the `images/` folder inside your project
-4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
-
-5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
-
-```html
-<img src="images/profile.jpg" alt="Your Name" class="profile-img">
-```
-
-------------------------------------------------------------------------
-
-## Step 8 — Preview locally {#step-8}
-
-Before publishing, you can preview your site on your own computer.
-
-In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
-
-```
-quarto preview
-```
-
-A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
-
-------------------------------------------------------------------------
-
-## Step 9 — Publish your changes {#step-9}
+## Step 5 — Publish your changes {#step-5}
 
 1. Open **GitHub Desktop**
 2. You'll see all the files you've changed listed on the left
@@ -274,6 +161,12 @@ A browser window will open showing your site. It updates live as you edit and sa
 4. Click **Push origin** at the top
 
 Your site will rebuild automatically and be live within about 2 minutes. Check the **Actions** tab in your GitHub repository to watch it deploy.
+
+------------------------------------------------------------------------
+
+## When you're finished with this guide {#remove-guide}
+
+Delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`.
 
 ------------------------------------------------------------------------
 

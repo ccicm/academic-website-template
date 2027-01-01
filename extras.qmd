@@ -7,10 +7,14 @@ page-layout: full
 # Add extras
 :::
 
-Everything here is optional, and nothing depends on anything else. Finish your [key pages](template.qmd) first, then add one extra at a time and check your site after each. Most of the files are in the `_extras` folder, which stays off your website until you use something from it.
+Everything here is optional, and nothing depends on anything else. Get your [site online](template.qmd) first, then add one extra at a time and check your site after each. Most of the files are in the `_extras` folder, which stays off your website until you use something from it.
 
 | Extra | What it adds | You'll need |
 |---|---|---|
+| [ORCID publications](#orcid) | Your papers, loaded from ORCID | An ORCID profile |
+| [Contact form](#contact-form) | Messages sent to your email | A free Web3Forms key |
+| [Your photo](#photo) | Your photo on the home page | A photo |
+| [Preview](#preview) | See changes before you publish them | RStudio and Quarto |
 | [Teaching](#teaching) | A page for units, supervision, and materials | Nothing |
 | [Writing](#writing) | A blog | Nothing |
 | [Resources](#resources) | A page of useful links and key papers | Nothing |
@@ -29,6 +33,69 @@ Everything here is optional, and nothing depends on anything else. Finish your [
 
 - **Turn a line on.** Some lines in `_quarto.yml` start with `# `, which switches them off. Delete the `#` and the one space after it, and leave every other space alone
 - **Add a section.** Some extras go on a page you already have. You paste in one line that looks like `{{< include … >}}`, with an empty line above and below it
+
+------------------------------------------------------------------------
+
+## Finish your pages
+
+### ORCID publications {#orcid}
+
+The Publications page loads live from ORCID — no manual list to maintain. To connect your own profile:
+
+1. Make sure your ORCID profile is set to **public** and your works are added at [orcid.org](https://orcid.org)
+2. Open `pages/publications.qmd` and find these two lines:
+
+```js
+const ORCID_ID    = 'YOUR-ORCID-ID';
+const SCHOLAR_URL = 'https://scholar.google.com/citations?user=YOURID';
+```
+
+3. Replace `YOUR-ORCID-ID` with your own ORCID (the 16-digit number from your ORCID profile URL, e.g. `0000-0000-0000-0000`)
+4. Replace the Scholar URL with your own Google Scholar profile URL
+
+The page will now show your 6 most recent publications, each with a journal favicon, linked journal name, Copy APA 7 button, and Download RIS button. A "View all on Google Scholar" link appears at the bottom.
+
+**Note:** If your ORCID profile is empty or private, the publications block will show a fallback message. You can verify your ORCID is public by visiting `https://pub.orcid.org/v3.0/YOUR-ORCID-ID/works` in a browser — if it returns data, the page will load correctly.
+
+### Contact form {#contact-form}
+
+The contact page uses [Web3Forms](https://web3forms.com) to receive messages without any backend or server.
+
+1. Go to [web3forms.com](https://web3forms.com) and enter your email address to get a free access key
+2. Open `pages/contact.qmd` and find this line:
+
+```html
+<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
+```
+
+3. Replace `YOUR-ACCESS-KEY` with the key from Web3Forms
+
+Submissions will be delivered to the email address you registered with Web3Forms.
+
+### Your photo {#photo}
+
+1. Find a headshot photo (square or portrait crops work best)
+2. Rename it `profile.jpg` (or any name you like)
+3. Put it in the `images/` folder inside your project
+4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
+
+5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
+
+```html
+<img src="images/profile.jpg" alt="Your Name" class="profile-img">
+```
+
+### Preview on your computer {#preview}
+
+Before publishing, you can preview your site on your own computer.
+
+In RStudio: open the Terminal (**Tools → Terminal → New Terminal**) and run:
+
+```
+quarto preview
+```
+
+A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
 
 ------------------------------------------------------------------------
 
@@ -272,8 +339,6 @@ This is often ready within an hour, but DNS changes can take up to 24 hours. If 
 1. Sign up and choose a code. Your dashboard will be at `yourcode.goatcounter.com`
 2. Open `_extras/visitor-counts.html` and change `YOURCODE` to your code
 3. In `_quarto.yml`, find `_extras/visitor-counts.html` near the bottom and delete the `# ` at the start of that line
-
-It's good manners to tell visitors. One sentence on your Contact page is enough.
 
 ### Search and sharing {#search-and-sharing}
 

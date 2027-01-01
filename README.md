@@ -42,7 +42,7 @@ Your site will be live at `https://yourgithubusername.github.io/your-repo-name` 
 
 Clone or download the repo, edit the `.qmd` files with your own details, then push. The site updates automatically.
 
-> See the [full setup guide](https://ccicm.github.io/academic-website-template/template.html) for step-by-step instructions on connecting your ORCID, setting up the contact form, and configuring a custom domain.
+> See the [full setup guide](https://ccicm.github.io/academic-website-template/template.html) for step-by-step instructions, and [extras](https://ccicm.github.io/academic-website-template/extras.html) for connecting your ORCID, setting up the contact form, and using a custom domain.
 
 ---
 
@@ -110,7 +110,7 @@ To use your own colours, see [Your own colours](https://ccicm.github.io/academic
 
 ## Extras
 
-The template starts with the key pages. Everything else is optional and lives in `_extras`. See [Add extras](https://ccicm.github.io/academic-website-template/extras.html) for what each one does, what it needs, and how to turn it on.
+The pages are a starting shell, so rename, delete or rearrange them however you like. Everything else is optional and lives in `_extras`. See [Add extras](https://ccicm.github.io/academic-website-template/extras.html) for what each one does, what it needs, and how to turn it on.
 
 ---
 
