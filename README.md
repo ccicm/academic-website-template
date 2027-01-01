@@ -2,7 +2,9 @@
 
 A free, professional academic website built with Quarto and hosted on GitHub Pages. No coding experience required.
 
-**[→ Full setup guide](https://www.connorconkeymorrison.com/template)**
+**[→ Full setup guide](https://ccicm.github.io/academic-website-template/template.html)**
+
+**[→ See the live demo](https://ccicm.github.io/academic-website-template)**
 
 ---
 
@@ -23,11 +25,13 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 
 **Step 1 — Get the template**
 
-Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Make sure it's set to **Public**.
+Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have a paid GitHub plan (free accounts can only publish a site from a public repository).
 
 **Step 2 — Enable GitHub Pages**
 
-In your new repo, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions → Save**.
+In your new repo, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+
+Then build the site for the first time: go to the **Actions** tab, click **Deploy Quarto site to GitHub Pages** on the left, then **Run workflow → Run workflow**.
 
 Your site will be live at `https://yourgithubusername.github.io/your-repo-name` within a few minutes.
 
@@ -35,7 +39,7 @@ Your site will be live at `https://yourgithubusername.github.io/your-repo-name` 
 
 Clone or download the repo, edit the `.qmd` files with your own details, then push. The site updates automatically.
 
-> See the [full setup guide](https://www.connorconkeymorrison.com/template) for step-by-step instructions on connecting your ORCID, setting up the contact form, and configuring a custom domain.
+> See the [full setup guide](https://ccicm.github.io/academic-website-template/template.html) for step-by-step instructions on connecting your ORCID, setting up the contact form, and configuring a custom domain.
 
 ---
 
@@ -51,8 +55,9 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | `data/timeline.json` | Progress tracker — rows, activities, quarters, milestones |
 | `data/reading.json` | Reading list entries — DOIs + notes |
 | `_quarto.yml` | Site title, navbar links, LinkedIn URL |
+| `template.qmd` | The setup guide — delete it, and its navbar link in `_quarto.yml`, when you're finished with it |
 | `styles.css` | Colours and fonts — edit `--navy` and `--accent` at the top |
-| `images/profile.jpg` | Replace with your own photo |
+| `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
 
 ---
 
@@ -86,11 +91,11 @@ Open `data/reading.json` and add entries in this format:
 ]
 ```
 
-All fields except `doi` are optional — but without `title`, `authors`, `year`, and `journal` your reading list will display bare DOIs. Fill them in manually, or use the Google Sheets sync (see below) to have them fetched automatically.
+All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync (see below) to have them saved for you.
 
 The homepage shows the first 3 entries. The research page shows up to 5, with a "show more" button for the rest. New entries go at the top of the list.
 
-**Optional — Google Sheets sync:** The template includes `readinglist_appscript.gs`, a Google Apps Script that connects a Google Sheet to your site. Paste a DOI, PMID, or APA citation into the sheet and metadata + tags are filled in automatically. One click pushes `data/reading.json` to GitHub. See the setup instructions in `template.qmd` (or the live template page on your site).
+**Optional — Google Sheets sync:** The template includes `readinglist_appscript.gs`, a Google Apps Script that connects a Google Sheet to your site. Paste a DOI, PMID, or APA citation into the sheet and metadata + tags are filled in automatically. One click pushes `data/reading.json` to GitHub. See the instructions in the [full setup guide](https://ccicm.github.io/academic-website-template/template.html#optional-sync-your-reading-list-from-google-sheets).
 
 ---
 
