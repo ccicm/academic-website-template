@@ -506,9 +506,9 @@ function generateInsight_(title, abstract) {
   const prompt =
     `You write sharp, opinionated research notes — 2 sentences, plain prose, no bold, no asterisks.\n\n` +
     `Examples:\n` +
-    `"An Australian online parenting program for adolescent school refusal. Interesting because parents found it acceptable — but attendance didn't actually improve, raising questions about whether parent-only approaches are sufficient."\n` +
+    `"A trial of an online program that participants liked and kept using. Interesting because the main outcome didn't improve — raising questions about whether engagement alone is enough."\n` +
     `"Foundational clinical review that established the integrative models still referenced today. Worth reading as baseline — but the framing has shifted considerably since."\n` +
-    `"Feasibility study of VR exposure for school anxiety. Early-stage, limited generalisability, but a useful marker of where digital intervention design is heading."\n\n` +
+    `"Small feasibility study of a new method. Early-stage, limited generalisability, but a useful marker of where the field is heading."\n\n` +
     `Now write a note in exactly this style for:\nPaper: "${title}"\n${context}` +
     `2 sentences only. No formatting. Start with what's notable, end with why it matters or what it raises.`;
   return callGroq_(prompt, 100, 0.5) || '';
