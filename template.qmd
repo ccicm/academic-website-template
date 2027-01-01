@@ -1,28 +1,21 @@
 ---
-title: "Get online"
+title: "Set up and go live"
 page-layout: full
 ---
 
 ::: page-header
-# Get online
+# Set up and go live
 :::
 
 ::: profile-links-row
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template I used to build my site. It's free, and you don't need to know how to code. This page is the technical part: getting your site onto the internet, and sending changes to it. Next, [make it yours](design.qmd).
+This is the template I used to build my site. It's free, and you don't need to know how to code.
 
-::: jump-nav
-[What you'll need](#what-youll-need){.jump-link}
-[1. Get the template](#step-1){.jump-link}
-[2. Turn on the site](#step-2){.jump-link}
-[3. Download it](#step-3){.jump-link}
-[4. Preview](#step-4){.jump-link}
-[5. Publish](#step-5){.jump-link}
-[Custom domain](#custom-domain){.jump-link}
-[Troubleshooting](#troubleshooting){.jump-link}
-:::
+1. **Set up** on this page, so you have the template on your computer
+2. **[Make it yours](design.qmd)**, with your own words, pages, and colours
+3. **Come back here to [go live](#go-live)**
 
 ------------------------------------------------------------------------
 
@@ -50,8 +43,6 @@ This is the template I used to build my site. It's free, and you don't need to k
 :::
 :::
 
-------------------------------------------------------------------------
-
 ## What it costs {#what-it-costs}
 
 Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A [custom domain](#custom-domain) such as `yourname.com` is optional, and costs about $15–25 AUD a year.
@@ -68,23 +59,9 @@ Nothing, unless you want your own web address. GitHub publishes your site for fr
 4. Set it to **Public**. Free GitHub accounts can only publish a site from a public repository. With [GitHub Education benefits](#what-it-costs) or a paid plan, it can be **Private** instead (the site itself is still public)
 5. Click **Create repository**
 
-You now have your own copy of the template in your GitHub account.
+You now have your own copy of the template in your GitHub account. GitHub may email you to say a run failed. That's expected until you [go live](#go-live).
 
-------------------------------------------------------------------------
-
-## Step 2 — Enable GitHub Pages {#step-2}
-
-1. In your new repository, click **Settings** (top right of the repo nav)
-2. In the left sidebar, click **Pages**
-3. Under **Build and deployment**, set Source to **GitHub Actions**
-4. Click the **Actions** tab at the top of the repository. You may see a failed run with a red X — that's from before Pages was switched on, so you can ignore it
-5. On the left, click **Deploy Quarto site to GitHub Pages**, then **Run workflow → Run workflow**
-
-After 1–2 minutes the run will get a green tick, and your site's URL will appear at the top of the Pages settings screen: `https://yourgithubusername.github.io/your-repo-name`. From now on, the site rebuilds by itself every time you push a change.
-
-------------------------------------------------------------------------
-
-## Step 3 — Download the files to your computer {#step-3}
+## Step 2 — Download the files to your computer {#step-2}
 
 1. Open **GitHub Desktop**
 2. Click **File → Clone Repository**
@@ -93,9 +70,7 @@ After 1–2 minutes the run will get a green tick, and your site's URL will appe
 
 You'll see all the site files in the **Files** tab in RStudio.
 
-------------------------------------------------------------------------
-
-## Step 4 — Preview your site {#step-4}
+## Step 3 — Preview your site {#step-3}
 
 This shows your site on your own computer, so you can see changes before anyone else does.
 
@@ -107,18 +82,30 @@ quarto preview
 
 A browser window will open showing your site. It updates live as you edit and save files. Press **Ctrl+C** in the Terminal to stop the preview.
 
+## Step 4 — Make it yours {#step-4}
+
+Now change whatever you like. Your site isn't online yet, so there's no rush.
+
+[Make it yours →](design.qmd){.hero-btn .btn-primary}
+
 ------------------------------------------------------------------------
 
-## Step 5 — Publish your changes {#step-5}
+## Step 5 — Go live {#go-live}
 
-1. Open **GitHub Desktop**
-2. You'll see all the files you've changed listed on the left
-3. At the bottom left, type a short summary (e.g. `update bio`) and click **Commit to main**
-4. Click **Push origin** at the top
+**Turn on your site (only once):**
 
-Your site will rebuild automatically and be live within about 2 minutes. Check the **Actions** tab in your GitHub repository to watch it deploy.
+1. In your repository on GitHub, click **Settings**, then **Pages** on the left
+2. Under **Build and deployment**, set Source to **GitHub Actions**
 
-That's the technical part done. Now [make it yours →](design.qmd)
+**Publish your changes (every time):**
+
+1. Open **GitHub Desktop**. The files you've changed are listed on the left
+2. At the bottom left, type a short summary (e.g. `update bio`) and click **Commit to main**
+3. Click **Push origin** at the top
+
+Your site is live about 2 minutes later. Its address is at the top of the **Pages** settings: `https://yourgithubusername.github.io/your-repo-name`.
+
+**When you don't need this guide any more:** delete `template.qmd` and `design.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`.
 
 ------------------------------------------------------------------------
 
@@ -149,7 +136,7 @@ This is often ready within an hour, but DNS changes can take up to 24 hours. If 
 ::: role-section
 ::: role-block
 [Site not showing after enabling Pages]{.role-title}
-[Check the **Actions** tab in your repo. If the only run is from when you created the repo, run it again (see Step 2). If a later run has a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
+[Check the **Actions** tab in your repo. If the only run is from before you turned on Pages, click **Deploy Quarto site to GitHub Pages** on the left, then **Run workflow → Run workflow**. If a later run has a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
 :::
 
 ::: role-block

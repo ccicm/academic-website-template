@@ -4,26 +4,12 @@ page-layout: full
 engine: markdown
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Research**
-
-Everything on this page is in `pages/research.qmd`.
-
-- **Cards:** copy one to add a paper or project, or delete one. The badge can say anything
-- **Headings:** change or delete any that don't fit, such as `PhD papers` or `Supervisory team`
-- **Papers under review:** describe the topic without the full title, so reviewers can't look you up
-
-[Next: Publications →](publications.qmd)
-:::
-::::
-
 ::: hero-wrapper
 ::: hero-text
 # Research
 
 ::: hero-bio
-One or two sentences that sum up your research and why it matters.
+Open `pages/research.qmd` and replace this with one or two sentences that sum up your research.
 :::
 :::
 :::
@@ -32,7 +18,7 @@ One or two sentences that sum up your research and why it matters.
 
 ## Current research focus
 
-Write a paragraph describing your current research focus. What questions are you trying to answer? What methods do you use? What population or context does your work apply to?
+One paragraph in plain language. What are you trying to find out? How? Who is it about?
 
 ## PhD papers
 
@@ -42,7 +28,7 @@ Write a paragraph describing your current research focus. What questions are you
 
 ### Paper title or type
 
-Brief description of this paper — its aim, methods, and what it contributes.
+Two sentences on what this paper is about. Copy a card to add another, or delete the ones you don't need.
 :::
 
 ::: paper-card
@@ -50,7 +36,7 @@ Brief description of this paper — its aim, methods, and what it contributes.
 
 ### Paper title or type
 
-Brief description of this paper — its aim, methods, and what it contributes.
+The badge at the top can say anything, such as Planned, In progress, or Published.
 :::
 
 ::: paper-card
@@ -58,7 +44,7 @@ Brief description of this paper — its aim, methods, and what it contributes.
 
 ### Paper title or type
 
-Brief description of this paper — its aim, methods, and what it contributes.
+If a paper is under review, describe the topic without the full title, so reviewers can't look you up.
 :::
 :::
 

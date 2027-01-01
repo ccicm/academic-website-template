@@ -13,18 +13,10 @@ listing:
   sort-ui: false
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Writing**
-
-To write a post, copy `first-post.qmd` in this folder, give the copy a new name, and change the title, date, and summary at the top. It shows up in the list by itself.
-:::
-::::
-
 ::: page-header
 # Writing
 :::
 
-One sentence about what you write about. Every post in this folder is listed below, newest first.
+One sentence about what you write about. To add a post, copy `first-post.qmd` and change the title, date, and summary at the top. It shows up below by itself.
 
 ------------------------------------------------------------------------

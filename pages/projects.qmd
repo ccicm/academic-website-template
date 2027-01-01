@@ -3,23 +3,11 @@ title: "Projects"
 page-layout: full
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Projects**
-
-Everything on this page is in `pages/projects.qmd`. It suits software, tools, datasets, or anything else you've made.
-
-Copy a card to add a project. The badge colour comes from `.status-live`, `.status-wip`, or `.status-planned`.
-
-[Next: Education & Experience →](history.qmd)
-:::
-::::
-
 ::: page-header
 # Projects
 :::
 
-One or two sentences about the kinds of things you make.
+Open `pages/projects.qmd` and replace this with a sentence about what you make, such as software, tools, or datasets.
 
 ------------------------------------------------------------------------
 
@@ -47,7 +35,7 @@ Two sentences: what it does, and who it's for.
 
 ### Project title
 
-Two sentences: what it does, and who it's for.
+Copy a card to add a project, or delete the ones you don't need.
 
 ::: project-tags
 [Tag 1]{.project-tag} [Tag 2]{.project-tag}
@@ -63,7 +51,7 @@ Two sentences: what it does, and who it's for.
 
 ### Project title
 
-Two sentences: what it does, and who it's for.
+The badge colour comes from `.status-live`, `.status-wip`, or `.status-planned`.
 
 ::: project-tags
 [Tag 1]{.project-tag} [Tag 2]{.project-tag}

@@ -3,25 +3,12 @@ title: "Contact"
 page-layout: full
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Contact**
-
-The form needs a free key before it can send you messages.
-
-1. Go to [web3forms.com](https://web3forms.com) and enter your email address to get a key
-2. In `pages/contact.qmd`, replace `YOUR-ACCESS-KEY` with it
-3. Publish your site, then send yourself a test message
-
-[Next: names, colours, and finishing up →](../design.qmd#menu)
-:::
-::::
-
 ::: page-header
 # Contact
 :::
 
 ```{=html}
+<p id="form-key-needed" hidden>This form needs a free key before it can send you messages. Enter your email address at <a href="https://web3forms.com">web3forms.com</a> to get one. Then, in <code>pages/contact.qmd</code>, replace YOUR-ACCESS-KEY with it. This message disappears once you do.</p>
 <span class="ccm-type-label" id="ccm-type-label">What are you getting in touch about?</span>
 <div class="ccm-type-row" role="group" aria-labelledby="ccm-type-label">
   <button type="button" class="ccm-type-btn" aria-pressed="false" onclick="setType('research')">Research & collaboration</button>
@@ -58,6 +45,8 @@ The form needs a free key before it can send you messages.
 <p id="ccm-status" class="ccm-status" role="status"></p>
 
 <script>
+document.getElementById('form-key-needed').hidden = document.querySelector('[name="access_key"]').value !== 'YOUR-ACCESS-KEY';
+
 const config = {
   research: { label: 'Research & collaboration', subject: 'Research enquiry', placeholder: 'Briefly describe your research interest or proposed collaboration...' },
   general:  { label: 'General',                  subject: 'General enquiry',   placeholder: 'Your message...' },
