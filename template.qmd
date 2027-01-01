@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Setup guide"
 page-layout: full
 ---
 
@@ -11,13 +11,57 @@ page-layout: full
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. Everything below walks you through each step.
+This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. This page covers the key pages. When those are done, you can [add extras](extras.qmd) such as a blog, a reading list, or citation counts.
+
+::: jump-nav
+[1. Get the template](#step-1){.jump-link}
+[2. Turn on the site](#step-2){.jump-link}
+[3. Download it](#step-3){.jump-link}
+[4. Edit your content](#step-4){.jump-link}
+[5. Publications](#step-5){.jump-link}
+[6. Contact form](#step-6){.jump-link}
+[7. Photo](#step-7){.jump-link}
+[8. Preview](#step-8){.jump-link}
+[9. Publish](#step-9){.jump-link}
+[Colours and domain](#optional-change-the-colours){.jump-link}
+[Add extras](extras.qmd){.jump-link}
+[Troubleshooting](#troubleshooting){.jump-link}
+:::
+
+------------------------------------------------------------------------
+
+## Try a colourway {#try-a-colourway}
+
+Pick one, then look around the site. This is only a preview for you. [Here's how to keep one](#optional-change-the-colours).
+
+```{=html}
+<div class="colour-picker" role="group" aria-label="Colourways">
+  <button type="button" class="colour-btn" data-pick="navy" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2e4a 50%,#c8922a 50%)"></span>Navy</button>
+  <button type="button" class="colour-btn" data-pick="teal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#1a2a3a 50%,#2a8a7a 50%)"></span>Teal</button>
+  <button type="button" class="colour-btn" data-pick="plum" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#3a1a3a 50%,#c8522a 50%)"></span>Plum</button>
+  <button type="button" class="colour-btn" data-pick="charcoal" aria-pressed="false"><span class="colour-dot" style="background:linear-gradient(135deg,#2a2d34 50%,#3f78c4 50%)"></span>Charcoal</button>
+</div>
+<script>
+(function() {
+  var buttons = document.querySelectorAll('.colour-btn'), root = document.documentElement;
+  function show() { buttons.forEach(function(b) { b.setAttribute('aria-pressed', b.dataset.pick === root.dataset.colours); }); }
+  buttons.forEach(function(b) {
+    b.addEventListener('click', function() {
+      root.dataset.colours = b.dataset.pick;
+      try { sessionStorage.setItem('tryColours', keptColours + '>' + b.dataset.pick); } catch (e) {}
+      show();
+    });
+  });
+  show();
+})();
+</script>
+```
 
 ------------------------------------------------------------------------
 
 ## What you'll end up with
 
-A professional academic website with pages for Research & Publications, Education & Experience, Projects, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. A reading list pulled from a simple JSON file appears on both the home and research pages. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
+A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
 
 ------------------------------------------------------------------------
 
@@ -47,79 +91,110 @@ A professional academic website with pages for Research & Publications, Educatio
 
 ------------------------------------------------------------------------
 
-## Step 1 — Get the template
+## Step 1 — Get the template {#step-1}
 
 1. Go to the [template repository](https://github.com/ccicm/academic-website-template) on GitHub
 2. Click the green **Use this template** button → **Create a new repository**
 3. Name your repository (e.g. `yourname-website` or just `yourname`)
-4. Make sure it's set to **Public** — this is required for free GitHub Pages hosting
+4. Set it to **Public**. Free GitHub accounts can only publish a site from a public repository. With a paid plan such as GitHub Pro, it can be **Private** instead (the site itself is still public)
 5. Click **Create repository**
 
 You now have your own copy of the template in your GitHub account.
 
 ------------------------------------------------------------------------
 
-## Step 2 — Enable GitHub Pages
+## Step 2 — Enable GitHub Pages {#step-2}
 
 1. In your new repository, click **Settings** (top right of the repo nav)
 2. In the left sidebar, click **Pages**
 3. Under **Build and deployment**, set Source to **GitHub Actions**
-4. That's it — the workflow file already in the template handles the rest
+4. Click the **Actions** tab at the top of the repository. You may see a failed run with a red X — that's from before Pages was switched on, so you can ignore it
+5. On the left, click **Deploy Quarto site to GitHub Pages**, then **Run workflow → Run workflow**
 
-Your site will build automatically. After 1–2 minutes, a URL will appear at the top of the Pages settings screen: `https://yourgithubusername.github.io/your-repo-name`.
+After 1–2 minutes the run will get a green tick, and your site's URL will appear at the top of the Pages settings screen: `https://yourgithubusername.github.io/your-repo-name`. From now on, the site rebuilds by itself every time you push a change.
 
 ------------------------------------------------------------------------
 
-## Step 3 — Download the files to your computer
+## Step 3 — Download the files to your computer {#step-3}
 
 1. Open **GitHub Desktop**
 2. Click **File → Clone Repository**
 3. Find your new repository in the list and clone it to a folder on your computer
-4. Open the folder in RStudio: **File → Open Project** → navigate to the folder and click **Open** (no `.Rproj` file is needed)
+4. Open the folder in RStudio: **File → New Project → Existing Directory** → choose the folder and click **Create Project**. RStudio adds a small `.Rproj` file, so next time you can just open that
 
-You'll see all the site files in the file browser on the right side of RStudio.
-
-------------------------------------------------------------------------
-
-## Step 4 — Edit your content
-
-All the content lives in `.qmd` files — plain text files with a little formatting syntax. Just replace the placeholder text with your own.
-
-::: role-section
-::: role-block
-[`index.qmd` — Home page]{.role-title}
-[Replace `Your Name`, the tag pills, and the bio paragraph. Update the photo path once you've added your photo to the `images/` folder. Edit the stats strip to reflect your own numbers and milestones.]{.role-desc}
-:::
-
-::: role-block
-[`pages/research.qmd` — Research & Publications]{.role-title}
-[Update the research focus paragraph and the paper cards. The progress tracker reads from `data/timeline.json` — edit that file to set your current quarter, completion year, row labels, and activity list (see Step 4b below). Then find `const ORCID_ID = '...'` near the bottom of the page and replace it with your own ORCID identifier — publications will load and update automatically from there. Also update the `SCHOLAR_URL` constant and the sidebar profile links.]{.role-desc}
-:::
-
-::: role-block
-[`pages/history.qmd` — Education & Experience]{.role-title}
-[Fill in your education history, academic roles, clinical or professional roles, memberships, and skills. Each role block follows the same pattern — copy and paste to add more.]{.role-desc}
-:::
-
-::: role-block
-[`pages/projects.qmd` — Projects]{.role-title}
-[Optional page for side projects, tools, or works in progress. Each card has a status badge (Live / In progress / Planned), tag pills, and link buttons. Remove the page from `_quarto.yml` if you don't need it.]{.role-desc}
-:::
-
-::: role-block
-[`pages/contact.qmd` — Contact form]{.role-title}
-[The contact form uses Web3Forms — get a free access key at [web3forms.com](https://web3forms.com) and replace `YOUR-ACCESS-KEY` in the hidden input field. Submissions will be sent to the email address you register with Web3Forms.]{.role-desc}
-:::
-
-::: role-block
-[`_quarto.yml` — Site title and navigation]{.role-title}
-[Change the `title` field to your name. Update the LinkedIn URL in the `right:` section of the navbar. Add or remove nav items to match your pages.]{.role-desc}
-:::
-:::
+You'll see all the site files in the **Files** tab in RStudio.
 
 ------------------------------------------------------------------------
 
-## Step 4b — Update your progress tracker
+## Step 4 — Edit your content {#step-4}
+
+All the content lives in `.qmd` files — plain text files with a little formatting syntax. Replace the placeholder text with your own. Here's each key page, what goes where, and why it's in that order.
+
+### Home {#layout-home}
+
+`index.qmd` — someone should know who you are and where to go next within a few seconds.
+
+1. **Your name**, then two or three **tags** for your roles. Keep each tag to a few words
+2. **Bio** — two or three sentences: what you are, what you study, and why it matters. Leave the detail for the other pages
+3. **Three buttons** — the pages you most want people to open. The first one is filled in, so make it the main one
+4. **Photo** (see [Step 7](#step-7))
+5. **Featured** — two cards: what you're working on now, and your latest paper. Update these whenever something changes
+
+### Research {#layout-research}
+
+`pages/research.qmd` — the big picture first, then the pieces.
+
+1. **One or two sentences** under the heading that sum up your research
+2. **Current research focus** — one paragraph in plain language: the question, the methods, and who it's about
+3. **Papers or projects** — one card each, with a badge for how far along it is. Two sentences per card is plenty
+4. **Progress** — the tracker (see [Step 4b](#step-4b)). Remove it if you don't have a long project
+5. **Supervisory team** — names that link to their profiles
+
+If your papers are under blind review, describe the topic without giving the full title.
+
+### Publications {#layout-publications}
+
+`pages/publications.qmd` — your papers, and proof they're yours.
+
+1. **One sentence** on what you publish about
+2. **Journal articles** — these load from ORCID (see [Step 5](#step-5)), newest first
+3. **Peer review** — the journals you review for. Remove it if there aren't any yet
+4. **Find me online** — links to your profiles, beside the list. Delete any you don't use
+
+No publications yet? Delete this page for now and add it back later.
+
+### Projects {#layout-projects}
+
+`pages/projects.qmd` — software, tools, datasets, and side projects.
+
+Each card has a **badge** (Live, In progress, or Planned), a **title**, **two sentences** on what it does and who it's for, a few **tags**, and **links**. Put the most finished project first. Copy a card to add another.
+
+### Education & Experience {#layout-history}
+
+`pages/history.qmd` — your CV as a web page.
+
+Newest first in every section. Each entry has a role, dates, an organisation, and a short description. Copy an entry to add more, and delete any section that doesn't apply.
+
+### Contact {#layout-contact}
+
+`pages/contact.qmd` — people pick a reason, then the form opens (see [Step 6](#step-6)). Two to four reasons is enough.
+
+### Menu {#layout-menu}
+
+`_quarto.yml` — change `title` to your name, and update the profile links under `right:`. The menu is in order of importance: research, publications, and projects come first, and everything else sits under **More**.
+
+**To remove a page:** delete its file, then delete its two lines in `_quarto.yml`. Also remove any buttons that link to it.
+
+**To add a page:** see [Add extras](extras.qmd).
+
+### Everything else
+
+- **Browser tab icon** — the template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names
+- **This guide** — when you're finished with it, delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`
+
+------------------------------------------------------------------------
+
+## Step 4b — Update your progress tracker {#step-4b}
 
 The research page includes an interactive Gantt-style tracker that reads from `data/timeline.json`. It's set up as a PhD-by-publication tracker, but the structure is generic — rename the rows to chapters, phases, workstreams, or whatever fits your project. Open the file and update:
 
@@ -135,16 +210,16 @@ Each activity has a `desc` (short label) and a `statuses` object — the keys ar
 { "desc": "Ethics approval",  "statuses": { "1": "done" } }
 ```
 
-Add or remove as many rows and activities as you need. If you don't want the tracker at all, delete the `{=html}` block from `pages/research.qmd` and remove `data/timeline.json`.
+Add or remove as many rows and activities as you need. If you don't want the tracker at all, delete the first `{=html}` block in `pages/research.qmd` (the one that starts with `Progress tracker`) and remove `data/timeline.json`.
 
 ------------------------------------------------------------------------
 
-## Step 5 — Connect your ORCID
+## Step 5 — Connect your ORCID {#step-5}
 
-Publications on the Research page load live from ORCID — no manual list to maintain. To connect your own profile:
+The Publications page loads live from ORCID — no manual list to maintain. To connect your own profile:
 
 1. Make sure your ORCID profile is set to **public** and your works are added at [orcid.org](https://orcid.org)
-2. Open `pages/research.qmd` and find these two lines near the bottom of the page:
+2. Open `pages/publications.qmd` and find these two lines:
 
 ```js
 const ORCID_ID    = 'YOUR-ORCID-ID';
@@ -160,7 +235,7 @@ The page will now show your 6 most recent publications, each with a journal favi
 
 ------------------------------------------------------------------------
 
-## Step 6 — Set up the contact form
+## Step 6 — Set up the contact form {#step-6}
 
 The contact page uses [Web3Forms](https://web3forms.com) to receive messages without any backend or server.
 
@@ -177,85 +252,22 @@ Submissions will be delivered to the email address you registered with Web3Forms
 
 ------------------------------------------------------------------------
 
-## Step 7 — Add your reading list
-
-The homepage and research page show a curated list of papers you've been reading, pulled from `data/reading.json`. To update it:
-
-1. Open `data/reading.json`
-2. Add entries in this format:
-
-```json
-[
-  {
-    "doi": "10.1000/xyz123",
-    "title": "Full paper title",
-    "authors": "Smith, J., Jones, A., et al.",
-    "year": "2023",
-    "journal": "Journal Name",
-    "note": "A short note about why this paper is worth reading."
-  }
-]
-```
-
-All fields except `doi` are optional — but without `title`, `authors`, `year`, and `journal` your reading list will display bare DOIs instead of paper details. Fill them in manually, or use the Google Sheets sync below to have them fetched automatically.
-
-The homepage shows the first 3 entries; the research page shows up to 5, with a "show more" button for the rest.
-
-------------------------------------------------------------------------
-
-## Optional: Sync your reading list from Google Sheets
-
-If you want to manage your reading list in a spreadsheet rather than editing JSON by hand, the template includes a Google Apps Script (`readinglist_appscript.gs`) that connects a Google Sheet to your site. Once set up, you paste a DOI, PMID, or APA citation into the sheet — metadata and tags are filled in automatically — then click **Sync to website now** to push `data/reading.json` directly to GitHub.
-
-**What you'll need:**
-
-- A GitHub personal access token (with `repo` scope) — create one at [github.com/settings/tokens](https://github.com/settings/tokens)
-- A Google account with Google Sheets and Google Apps Script access
-- Optional: a free Groq API key from [console.groq.com](https://console.groq.com) — enables AI-generated reading notes
-
-**Setup:**
-
-1. Create a new Google Sheet and open **Extensions → Apps Script**
-2. Delete the default code and paste the contents of `readinglist_appscript.gs`
-3. At the top of the script, update these two lines:
-
-```js
-GITHUB_OWNER: 'YOUR-GITHUB-USERNAME',
-GITHUB_REPO:  'YOUR-REPO-NAME',
-```
-
-4. Also replace `youremail@institution.edu` with your email (used for Crossref API politeness)
-5. Save the script (**Ctrl+S**), then reload your Google Sheet — a **📚 Reading List** menu will appear
-6. Run the setup steps in order from that menu:
-   - **1. Set GitHub token** — paste your token
-   - **2. Set Groq API key** — optional, skip if you don't want AI-generated notes
-   - **3. Set up sheets & tags** — creates the Reading List, APA Input, and Tags sheets
-   - **5. Install APA trigger** — enables auto-processing when you paste into the sheet
-
-**Adding papers:**
-
-Paste a DOI, PMID, or APA citation into column A of the **APA Input** sheet. The script resolves it to a DOI, fetches metadata from Crossref, suggests tags, and adds a new row to the Reading List. If you set a Groq key, a short reading note is generated automatically — edit it to match your voice.
-
-**Syncing to your site:**
-
-Click **📚 Reading List → Sync to website now**. The script commits `data/reading.json` to your GitHub repo. Your site rebuilds automatically within ~2 minutes.
-
-------------------------------------------------------------------------
-
-## Step 8 — Add your photo
+## Step 7 — Add your photo {#step-7}
 
 1. Find a headshot photo (square or portrait crops work best)
 2. Rename it `profile.jpg` (or any name you like)
 3. Put it in the `images/` folder inside your project
-4. In `index.qmd`, update the image line to match your filename:
+4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
 
-```
-![Your Name](images/profile.jpg){.profile-img}
+5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
+
+```html
+<img src="images/profile.jpg" alt="Your Name" class="profile-img">
 ```
 
 ------------------------------------------------------------------------
 
-## Step 9 — Preview locally
+## Step 8 — Preview locally {#step-8}
 
 Before publishing, you can preview your site on your own computer.
 
@@ -269,7 +281,7 @@ A browser window will open showing your site. It updates live as you edit and sa
 
 ------------------------------------------------------------------------
 
-## Step 10 — Publish your changes
+## Step 9 — Publish your changes {#step-9}
 
 1. Open **GitHub Desktop**
 2. You'll see all the files you've changed listed on the left
@@ -282,22 +294,29 @@ Your site will rebuild automatically and be live within about 2 minutes. Check t
 
 ## Optional: Change the colours
 
-Open `styles.css` and find these two variables near the top:
+Use the buttons at the top of this guide to try each colourway around the site. To keep one, open `_quarto.yml` and change `navy` in this line to another name:
 
-```css
---navy:   #1a2e4a;   /* headings, buttons, navbar */
---accent: #c8922a;   /* highlights, labels, hover states */
+```js
+var siteColours = 'navy';
 ```
 
-Replace the hex colour codes with any colours you like. A few examples:
+| Name | Colours |
+|---|---|
+| `navy` | Navy and amber |
+| `teal` | Slate and teal |
+| `plum` | Plum and coral |
+| `charcoal` | Charcoal and blue |
 
-| Palette | `--navy` | `--accent` |
-|---|---|---|
-| Navy & amber (default) | `#1a2e4a` | `#c8922a` |
-| Deep green & terracotta | `#1e3a2a` | `#c05a4a` |
-| Deep green & gold | `#1a3a2a` | `#b8860b` |
-| Slate & teal | `#1a2a3a` | `#2a8a7a` |
-| Plum & coral | `#3a1a3a` | `#c8522a` |
+To use your own colours, leave that line as `navy`, then open `styles.css` and edit these four near the top:
+
+```css
+--navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
+--navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
+--accent:      #c8922a;   /* highlights and lines */
+--accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
+```
+
+`--accent-text` is used for small writing, so keep it dark enough to read.
 
 ------------------------------------------------------------------------
 
@@ -306,7 +325,8 @@ Replace the hex colour codes with any colours you like. A few examples:
 If you want your site at `yourname.com` instead of the default GitHub URL:
 
 1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
-2. In your domain registrar's DNS settings, add these four A records and one CNAME:
+2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
+3. In your domain registrar's DNS settings, add these four A records and one CNAME:
 
 | Type | Host | Value |
 |---|---|---|
@@ -316,15 +336,9 @@ If you want your site at `yourname.com` instead of the default GitHub URL:
 | A Record | @ | 185.199.111.153 |
 | CNAME Record | www | yourgithubusername.github.io |
 
-3. Create a file called `CNAME` (no extension) in the root of your repo containing exactly your domain name:
+4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
 
-```
-yourname.com
-```
-
-4. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → Save → tick **Enforce HTTPS** once it appears
-
-DNS propagation takes up to 30–60 minutes.
+This is often ready within an hour, but DNS changes can take up to 24 hours.
 
 ------------------------------------------------------------------------
 
@@ -333,7 +347,7 @@ DNS propagation takes up to 30–60 minutes.
 ::: role-section
 ::: role-block
 [Site not showing after enabling Pages]{.role-title}
-[Check the **Actions** tab in your repo. If there's a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
+[Check the **Actions** tab in your repo. If the only run is from when you created the repo, run it again (see Step 2). If a later run has a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
 :::
 
 ::: role-block
@@ -352,13 +366,8 @@ DNS propagation takes up to 30–60 minutes.
 :::
 
 ::: role-block
-[Contact form not delivering messages]{.role-title}
-[Double-check the access key in `pages/contact.qmd` matches the one from your Web3Forms account. Also check your spam folder for the first few messages — Web3Forms emails sometimes land there initially.]{.role-desc}
-:::
-
-::: role-block
 [Custom domain showing as insecure]{.role-title}
-[Wait 30–60 minutes after setting up DNS for GitHub to provision the SSL certificate. The **Enforce HTTPS** checkbox will become available once it's ready.]{.role-desc}
+[Wait for GitHub to provision the SSL certificate after you set up DNS. It often takes under an hour, but can take up to 24 hours. The **Enforce HTTPS** checkbox will become available once it's ready.]{.role-desc}
 :::
 
 ::: role-block
@@ -370,5 +379,5 @@ DNS propagation takes up to 30–60 minutes.
 ------------------------------------------------------------------------
 
 ::: about-section
-Questions or issues with the template? Feel free to [get in touch](pages/contact.qmd) or [open an issue on GitHub](https://github.com/ccicm/academic-website-template/issues/new).
+Questions or issues with the template? Feel free to [get in touch](https://www.connorconkeymorrison.com/contact.html) or [open an issue on GitHub](https://github.com/ccicm/academic-website-template/issues/new).
 :::

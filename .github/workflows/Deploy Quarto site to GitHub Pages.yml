@@ -1,7 +1,13 @@
+name: Deploy Quarto site to GitHub Pages
+
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # EXTRA: rebuild every week, to keep citation counts up to date.
+  # Delete the "# " at the start of the next two lines to turn it on
+  # schedule:
+  #   - cron: "0 20 * * 0"
 
 permissions:
   contents: read
@@ -17,16 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+
+      # Does nothing unless you've set up the citation counts extra
+      - name: Update citation counts
+        run: if [ -f _extras/update_citations.py ]; then python3 _extras/update_citations.py; fi
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
 
       - name: Render Quarto site
         run: quarto render
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
@@ -39,4 +51,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

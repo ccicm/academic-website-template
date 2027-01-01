@@ -1,0 +1,10 @@
+```{=html}
+<div class="homepage-feature">
+  <div class="homepage-feature-content">
+    <span class="feature-label">Latest writing</span>
+    <h3>The title of your post</h3>
+    <p>One or two sentences that make someone want to read it.</p>
+    <a href="pages/writing/first-post.html" class="about-link">Read the article →</a>
+  </div>
+</div>
+```

@@ -1,0 +1,17 @@
+```{=html}
+<div class="pub-stats-grid" id="citation-counts">
+  <div class="pub-stat-card"><span class="pub-stat-heading">Citations</span><strong data-count="citations">–</strong></div>
+  <div class="pub-stat-card"><span class="pub-stat-heading">h-index</span><strong data-count="h_index">–</strong></div>
+  <div class="pub-stat-card"><span class="pub-stat-heading">i10-index</span><strong data-count="i10_index">–</strong></div>
+</div>
+<p class="pub-synced-note" id="citation-note"></p>
+<script>
+fetch('../data/citations.json').then(function(r) { return r.json(); }).then(function(d) {
+  document.querySelectorAll('[data-count]').forEach(function(el) { el.textContent = d[el.dataset.count]; });
+  var link = document.createElement('a');
+  link.href = 'https://scholar.google.com/citations?user=' + encodeURIComponent(d.scholar_id);
+  link.textContent = 'Google Scholar';
+  document.getElementById('citation-note').append('From ', link, ', checked ' + d.checked);
+}).catch(function() { document.getElementById('citation-counts').remove(); });
+</script>
+```

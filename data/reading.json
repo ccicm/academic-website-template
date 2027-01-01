@@ -1,14 +1,26 @@
 [
   {
-    "doi": "10.1080/02673843.2019.1596823",
-    "note": "A useful overview of the definitional mess in school non-attendance research — directly relevant to how EBSA gets operationalised across studies."
+    "doi": "10.1136/bmj.n71",
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "authors": "Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al.",
+    "year": "2021",
+    "journal": "BMJ",
+    "note": "An example entry. Write a sentence here about why the paper is worth reading."
   },
   {
-    "doi": "10.1007/s10802-019-00591-8",
-    "note": "Longitudinal work on anxiety and school avoidance trajectories — good methodological reference for Paper 2."
+    "doi": "10.1038/sdata.2016.18",
+    "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+    "authors": "Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., et al.",
+    "year": "2016",
+    "journal": "Scientific Data",
+    "note": "Another example. Replace these three with your own."
   },
   {
-    "doi": "10.1016/j.childyouth.2020.105580",
-    "note": "Examines system-level responses to school refusal — raises important questions about how services are structured around attendance problems."
+    "doi": "10.1126/science.aac4716",
+    "title": "Estimating the reproducibility of psychological science",
+    "authors": "Open Science Collaboration",
+    "year": "2015",
+    "journal": "Science",
+    "note": "Notes are optional, so you can leave this out."
   }
 ]

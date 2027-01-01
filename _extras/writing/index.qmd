@@ -1,0 +1,22 @@
+---
+title: "Writing"
+page-layout: full
+engine: markdown
+listing:
+  contents: "*.qmd"
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  fields: [date, title, description, categories]
+  date-format: "D MMMM YYYY"
+  filter-ui: false
+  sort-ui: false
+---
+
+::: page-header
+# Writing
+:::
+
+One sentence about what you write about. Every post in this folder is listed below, newest first.
+
+------------------------------------------------------------------------

@@ -1,0 +1,56 @@
+---
+title: "Resources"
+page-layout: full
+---
+
+::: page-header
+# Resources
+:::
+
+One or two sentences about who these links are for and how they might help.
+
+------------------------------------------------------------------------
+
+## For students
+
+- [Name of the resource](https://example.com) — one line on what it offers.
+- [Name of the resource](https://example.com) — one line on what it offers.
+
+## For the public
+
+- [Name of the resource](https://example.com) — one line on what it offers.
+
+## Key papers
+
+```{=html}
+<div class="resource-grid">
+
+<article class="resource-card">
+<h3><a href="https://doi.org/10.1136/bmj.n71">The PRISMA 2020 statement: an updated guideline for reporting systematic reviews</a></h3>
+<div class="resource-meta">Page, M. J., et al. (2021). BMJ.</div>
+<p>An example card. Write a sentence or two about why the paper is useful.</p>
+<div class="resource-tags"><span class="resource-tag">Guideline</span><span class="resource-tag">Methods</span></div>
+<button class="resource-apa" type="button" data-citation="Paste the full reference here">Copy reference</button>
+</article>
+
+<article class="resource-card">
+<h3><a href="https://doi.org/">Title of another paper</a></h3>
+<div class="resource-meta">Author, A., &amp; Author, B. (20XX). Journal Name.</div>
+<p>Copy a card to add more.</p>
+<div class="resource-tags"><span class="resource-tag">Tag</span></div>
+<button class="resource-apa" type="button" data-citation="Paste the full reference here">Copy reference</button>
+</article>
+
+</div>
+
+<script>
+document.querySelectorAll('.resource-apa').forEach(function(button) {
+  button.addEventListener('click', function() {
+    navigator.clipboard.writeText(button.dataset.citation).then(function() {
+      button.textContent = 'Copied';
+      setTimeout(function() { button.textContent = 'Copy reference'; }, 1400);
+    });
+  });
+});
+</script>
+```

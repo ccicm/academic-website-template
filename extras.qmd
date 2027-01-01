@@ -1,0 +1,212 @@
+---
+title: "Add extras"
+page-layout: full
+---
+
+::: page-header
+# Add extras
+:::
+
+Everything here is optional, and nothing depends on anything else. Finish your [key pages](template.qmd) first, then add one extra at a time and check your site after each. The files are in the `_extras` folder, which stays off your website until you use something from it.
+
+| Extra | What it adds | You'll need |
+|---|---|---|
+| [Teaching](#teaching) | A page for units, supervision, and materials | Nothing |
+| [Writing](#writing) | A blog | Nothing |
+| [Resources](#resources) | A page of useful links and key papers | Nothing |
+| [Reading list](#reading-list) | Papers you recommend | Nothing |
+| [Home page cards](#home-page-cards) | An upcoming talk, or your latest post | Nothing |
+| [Software and data](#software-and-data) | A list on your Publications page | Nothing |
+| [Citation counts](#citation-counts) | Citations, h-index, and i10-index | A SerpApi key, if you want them to update by themselves |
+| [Visitor counts](#visitor-counts) | How many people visit | A GoatCounter account |
+| [Search and sharing](#search-and-sharing) | Better search results and link previews | Nothing |
+
+**Two things you'll do a lot:**
+
+- **Turn a line on.** Some lines in `_quarto.yml` start with `# `, which switches them off. Delete the `#` and the one space after it, and leave every other space alone
+- **Add a section.** Some extras go on a page you already have. You paste in one line that looks like `{{< include … >}}`, with an empty line above and below it
+
+------------------------------------------------------------------------
+
+## Pages
+
+### Teaching {#teaching}
+
+1. Move `_extras/teaching.qmd` into the `pages` folder
+2. In `_quarto.yml`, find the two **Teaching** lines under `EXTRA pages`, and delete the `# ` at the start of each
+3. Edit `pages/teaching.qmd`
+
+**Layout:** how you teach in two or three sentences, then units grouped by university, then supervision. If you have a lot of units, list the ones most relevant to the work you want next.
+
+### Writing {#writing}
+
+1. Move the whole `_extras/writing` folder into the `pages` folder
+2. In `_quarto.yml`, find the two **Writing** lines under `EXTRA pages`, and delete the `# ` at the start of each
+3. Edit `pages/writing/first-post.qmd`
+
+To write another post, copy `first-post.qmd`, rename the copy, and change the title, date, and summary at the top. The list updates by itself.
+
+**Layout:** put your main point first, use a heading for each idea, and finish with references if you have them.
+
+### Resources {#resources}
+
+1. Move `_extras/resources.qmd` into the `pages` folder
+2. In `_quarto.yml`, find the two **Resources** lines under `EXTRA pages`, and delete the `# ` at the start of each
+3. Edit `pages/resources.qmd`
+
+**Layout:** group links by who they're for, with one line on each. The cards at the bottom are for a few key papers, and the button copies whatever reference you put in `data-citation`.
+
+If people in distress might use the page, put crisis numbers for your country at the top.
+
+### Reading list {#reading-list}
+
+1. Move `_extras/reading-list.qmd` into the `pages` folder
+2. In `_quarto.yml`, find the two **Reading List** lines under `EXTRA pages`, and delete the `# ` at the start of each
+
+Then fill in your papers:
+
+1. Open `data/reading.json`
+2. Add entries in this format:
+
+```json
+[
+  {
+    "doi": "10.1000/xyz123",
+    "title": "Full paper title",
+    "authors": "Smith, J., Jones, A., et al.",
+    "year": "2023",
+    "journal": "Journal Name",
+    "note": "A short note about why this paper is worth reading."
+  }
+]
+```
+
+All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
+
+The page shows the first 5 entries, with a "show more" button for the rest.
+
+### Fill it from a Google Sheet (optional) {#google-sheet}
+
+If you want to manage your reading list in a spreadsheet rather than editing JSON by hand, the template includes a Google Apps Script (`_extras/readinglist_appscript.gs`) that connects a Google Sheet to your site. Once set up, you paste a DOI, PMID, or APA citation into the sheet — metadata and tags are filled in automatically — then click **Sync to website now** to push `data/reading.json` directly to GitHub.
+
+**What you'll need:**
+
+- A GitHub access token that only works on your website — create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires, because you'll need a new one then
+- A Google account with Google Sheets and Google Apps Script access
+- Optional: a free Groq API key from [console.groq.com](https://console.groq.com) — enables AI-generated reading notes
+
+**Setup:**
+
+1. Create a new Google Sheet and open **Extensions → Apps Script**
+2. Delete the default code and paste the contents of `_extras/readinglist_appscript.gs`
+3. At the top of the script, update these two lines:
+
+```js
+GITHUB_OWNER: 'YOUR-GITHUB-USERNAME',
+GITHUB_REPO:  'YOUR-REPO-NAME',
+```
+
+4. Also replace `youremail@institution.edu` with your email, everywhere it appears in the script (used for Crossref API politeness)
+5. Save the script (**Ctrl+S**), then reload your Google Sheet — a **📚 Reading List** menu will appear
+6. Run the setup steps in order from that menu (the first time, Google will ask you to give the script permission):
+   - **1. Set GitHub token** — paste your token
+   - **2. Set Groq API key** — optional, skip if you don't want AI-generated notes
+   - **3. Set up sheets & tags** — creates the Reading List, APA Input, and Tags sheets
+   - **5. Install APA trigger** — enables auto-processing when you paste into the sheet
+
+**Adding papers:**
+
+Paste a DOI, PMID, or APA citation into column A of the **APA Input** sheet. The script resolves it to a DOI, fetches metadata from Crossref, suggests tags, and adds a new row to the Reading List. If you set a Groq key, a short reading note is generated automatically — edit it to match your voice.
+
+**Syncing to your site:**
+
+Click **📚 Reading List → Sync to website now**. The script commits `data/reading.json` to your GitHub repo. Your site rebuilds automatically within ~2 minutes.
+
+------------------------------------------------------------------------
+
+## Sections
+
+### Home page cards {#home-page-cards}
+
+::: homepage-feature-grid
+{{< include _extras/event-card.qmd >}}
+:::
+
+1. Open `index.qmd` and find `:::: homepage-feature-grid`
+2. Paste one of these lines under it:
+
+```markdown
+{{{< include _extras/event-card.qmd >}}}
+```
+
+```markdown
+{{{< include _extras/writing-card.qmd >}}}
+```
+
+3. Edit the words in that file, inside the `_extras` folder
+
+For an event, set `data-last-day` to its last day, such as `2026-11-19`. The card hides itself after that. Two or four cards look tidiest, so you may want to delete one of the cards already there.
+
+### Software and data {#software-and-data}
+
+1. Open `pages/publications.qmd` and find `::: about-section` at the bottom
+2. Paste this line above it:
+
+```markdown
+{{{< include ../_extras/software.qmd >}}}
+```
+
+3. Edit `_extras/software.qmd`
+
+A free [Zenodo](https://zenodo.org) account gives your software and datasets a DOI, so people can cite them.
+
+### Citation counts {#citation-counts}
+
+1. Open `pages/publications.qmd` and find the first line that says ```` ```{=html} ````
+2. Paste this line above it:
+
+```markdown
+{{{< include ../_extras/citation-counts.qmd >}}}
+```
+
+3. Open `data/citations.json` and put in your numbers, the date, and your Google Scholar ID. That's the part after `user=` in your profile's address
+
+You can stop there and change the numbers by hand now and then.
+
+**To have them update by themselves:**
+
+1. Sign up at [serpapi.com](https://serpapi.com) and copy your key. There's a free plan, and each rebuild of your site uses one search
+2. In your repository on GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**
+3. Name it `SERPAPI_KEY`, paste the key, and click **Add secret**. Never put the key in a file, because anyone can read your files
+4. To refresh the numbers every week, open `.github/workflows/Deploy Quarto site to GitHub Pages.yml` on GitHub, click the pencil, and delete the `# ` at the start of the `schedule` and `cron` lines
+
+If Google Scholar can't be reached, your site shows the numbers in `data/citations.json`.
+
+------------------------------------------------------------------------
+
+## Behind the scenes
+
+### Visitor counts {#visitor-counts}
+
+[GoatCounter](https://www.goatcounter.com) counts visits without cookies. It's free for personal sites.
+
+1. Sign up and choose a code. Your dashboard will be at `yourcode.goatcounter.com`
+2. Open `_extras/visitor-counts.html` and change `YOURCODE` to your code
+3. In `_quarto.yml`, find `_extras/visitor-counts.html` near the bottom and delete the `# ` at the start of that line
+
+It's good manners to tell visitors. One sentence on your Contact page is enough.
+
+### Search and sharing {#search-and-sharing}
+
+This helps search engines describe you, and adds a preview when someone shares your link.
+
+1. In `_quarto.yml`, find `EXTRA: search and sharing` near the top. Delete the `# ` at the start of the five lines under it, and put in your own address and sentence
+2. Add a wide picture to the `images` folder and name it `share.jpg`. About 1200 × 630 pixels works well
+3. Open `_extras/search-details.html` and change every line to your details
+4. In `_quarto.yml`, find `_extras/search-details.html` and delete the `# ` at the start of that line
+
+------------------------------------------------------------------------
+
+::: about-section
+Still setting up? [Go back to the setup guide →](template.qmd){.about-link}
+:::

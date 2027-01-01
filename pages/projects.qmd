@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Projects"
 page-layout: full
 ---
 
@@ -7,7 +7,7 @@ page-layout: full
 # Projects
 :::
 
-A mix of research tools, open-source work, and things built along the way. Some are polished and live; others are works in progress. Remove this page from `_quarto.yml` if you don't need it.
+A mix of research tools, open-source work, and things built along the way. Some are polished and live; others are works in progress.
 
 ------------------------------------------------------------------------
 

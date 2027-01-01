@@ -7,21 +7,59 @@ project:
 website:
   title: "Your Name"
   favicon: favicon.ico
+
+  # EXTRA: search and sharing. Delete the "# " at the start of a line to turn it on
+  # site-url: https://yourname.com
+  # description: "One sentence about you and your research."
+  # image: images/share.jpg
+  # open-graph: true
+  # twitter-card: true
+
+  search: false
   navbar:
+    collapse-below: xl
     left:
-      - href: template.qmd
-        text: Website Template
       - href: pages/research.qmd
         text: Research
-      - href: pages/history.qmd
-        text: Education & Experience
+      - href: pages/publications.qmd
+        text: Publications
       - href: pages/projects.qmd
         text: Projects
-      - href: pages/contact.qmd
-        text: Contact
+      - text: More
+        menu:
+          - href: pages/history.qmd
+            text: Education & Experience
+          # EXTRA pages. Move the page into the pages folder first, then
+          # delete the "# " at the start of its two lines to add it to the menu
+          # - href: pages/teaching.qmd
+          #   text: Teaching
+          # - href: pages/writing/index.qmd
+          #   text: Writing
+          # - href: pages/resources.qmd
+          #   text: Resources
+          # - href: pages/reading-list.qmd
+          #   text: Reading List
+      - text: Setup guide
+        menu:
+          - href: template.qmd
+            text: Set up your site
+          - href: extras.qmd
+            text: Add extras
     right:
-      - text: LinkedIn
+      - text: ORCID ↗
+        href: https://orcid.org/YOUR-ORCID-ID
+      - text: Google Scholar ↗
+        href: https://scholar.google.com/citations?user=YOURID
+      - text: GitHub ↗
+        href: https://github.com/yourusername
+      - text: LinkedIn ↗
         href: https://www.linkedin.com/in/yourlinkedinhandle
+      - text: Contact me
+        href: pages/contact.qmd
+
+# The language your site is written in, so screen readers pronounce it properly.
+# Change it if you need to, e.g. en-AU, en-US, fr or de.
+lang: en
 
 format:
   html:
@@ -30,24 +68,26 @@ format:
     toc: false
     smooth-scroll: true
     include-in-header:
-      text: |
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-        <link rel="icon" type="image/x-icon" href="/favicon.ico">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var s = getComputedStyle(document.documentElement);
-          window.CCM_COLORS = {
-            navy:      s.getPropertyValue('--navy').trim()       || '#1e3a2a',
-            navyLight: s.getPropertyValue('--navy-light').trim() || '#2a5040',
-            accent:    s.getPropertyValue('--accent').trim()     || '#c05a4a',
-            bg:        s.getPropertyValue('--bg').trim()         || '#f8f7f5',
-            bgCard:    s.getPropertyValue('--bg-card').trim()    || '#ffffff',
-            textMuted: s.getPropertyValue('--text-muted').trim() || '#5c5c5c',
-            border:    s.getPropertyValue('--border').trim()     || '#e4e1da',
-            tagBg:     s.getPropertyValue('--tag-bg').trim()     || '#eef2f8',
-            radius:    s.getPropertyValue('--radius').trim()     || '12px',
-          };
-        });
-        </script>
+      - text: |
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+          <link rel="icon" type="image/x-icon" href="/favicon.ico">
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+          <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+          <script>
+          // COLOURS: change navy to teal, plum or charcoal
+          var siteColours = 'navy';
+          var keptColours = siteColours;
+          // Lets you try the buttons in the setup guide. They only last until the tab is closed
+          try { var tried = (sessionStorage.getItem('tryColours') || '').split('>'); if (tried[0] === keptColours && tried[1]) siteColours = tried[1]; } catch (e) {}
+          document.documentElement.dataset.colours = siteColours;
+          </script>
+      # EXTRA: details for search engines. Delete the "# " to turn it on
+      # - _extras/search-details.html
+    include-after-body:
+      - text: |
+          <div class="site-last-updated" id="site-last-updated"></div>
+          <script>
+          document.getElementById('site-last-updated').textContent = 'Last updated ' + new Date(document.lastModified).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+          </script>
+      # EXTRA: visitor counts. Delete the "# " to turn it on
+      # - _extras/visitor-counts.html

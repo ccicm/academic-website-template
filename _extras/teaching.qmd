@@ -1,0 +1,31 @@
+---
+title: "Teaching"
+page-layout: full
+---
+
+::: page-header
+# Teaching
+:::
+
+Two or three sentences about how you teach, and who you teach.
+
+------------------------------------------------------------------------
+
+## Units
+
+### Your University
+
+- CODE1001 Unit name (tutor)
+- CODE2002 Unit name (marking only)
+
+### Another University
+
+- CODE3003 Unit name (guest lecturer)
+
+## Supervision
+
+How many students you've supervised, at what level, and on what topics. Remove this section if you don't need it.
+
+## Teaching resources
+
+- [Name of a worksheet, slide deck, or guide](https://example.com) — one line on what it's for
