@@ -11,7 +11,7 @@ page-layout: full
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. This page covers the key pages. When those are done, you can [add extras](extras.qmd) such as a blog, a reading list, or citation counts.
+This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. This page covers the key pages. When those are done, you can [add extras](extras.qmd) such as a blog, a reading list, a progress tracker, or your own web address.
 
 ::: jump-nav
 [1. Get the template](#step-1){.jump-link}
@@ -23,7 +23,6 @@ This is the template and setup I used to build this site. It's free, requires no
 [7. Photo](#step-7){.jump-link}
 [8. Preview](#step-8){.jump-link}
 [9. Publish](#step-9){.jump-link}
-[Colours and domain](#optional-change-the-colours){.jump-link}
 [Add extras](extras.qmd){.jump-link}
 [Troubleshooting](#troubleshooting){.jump-link}
 :::
@@ -32,7 +31,7 @@ This is the template and setup I used to build this site. It's free, requires no
 
 ## Try a colourway {#try-a-colourway}
 
-Pick one, then look around the site. This is only a preview for you. [Here's how to keep one](#optional-change-the-colours).
+Pick one, then look around the site. This is only a preview for you. To keep one, open `_quarto.yml` and change `navy` in the line `var siteColours = 'navy';` to `teal`, `plum` or `charcoal`. You can also [use your own colours](extras.qmd#own-colours).
 
 ```{=html}
 <div class="colour-picker" role="group" aria-label="Colourways">
@@ -61,7 +60,7 @@ Pick one, then look around the site. This is only a preview for you. [Here's how
 
 ## What you'll end up with
 
-A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add your own custom domain (e.g. `yourname.com`).
+A professional academic website with pages for Research, Publications, Projects, Education & Experience, and Contact — automatically deployed every time you push a change. Publications sync live from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads built in. The contact page uses a Web3Forms form — no backend required. Hosted for free on GitHub Pages, with the option to add [your own web address](extras.qmd#custom-domain) (e.g. `yourname.com`).
 
 ------------------------------------------------------------------------
 
@@ -93,7 +92,7 @@ A professional academic website with pages for Research, Publications, Projects,
 
 ## What it costs {#what-it-costs}
 
-Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A custom domain such as `yourname.com` is optional, and costs about $15–25 AUD a year.
+Nothing, unless you want your own web address. GitHub publishes your site for free from a public repository, at an address ending in `github.io`. A [custom domain](extras.qmd#custom-domain) such as `yourname.com` is optional, and costs about $15–25 AUD a year.
 
 **Students:** apply for [GitHub Education benefits](https://education.github.com/pack). They're free once GitHub has checked you're a student, and they include more GitHub Actions time (that's what builds and publishes your site) and the option to keep your files private. You can set up your site first and apply later. The benefits end when you stop being a student, so if your repository is private, make it public before then to keep your site online.
 
@@ -155,8 +154,7 @@ All the content lives in `.qmd` files — plain text files with a little formatt
 1. **One or two sentences** under the heading that sum up your research
 2. **Current research focus** — one paragraph in plain language: the question, the methods, and who it's about
 3. **Papers or projects** — one card each, with a badge for how far along it is. Two sentences per card is plenty
-4. **Progress** — the tracker (see [Step 4b](#step-4b)). Remove it if you don't have a long project
-5. **Supervisory team** — names that link to their profiles
+4. **Supervisory team** — names that link to their profiles
 
 If your papers are under blind review, describe the topic without giving the full title.
 
@@ -195,30 +193,9 @@ Newest first in every section. Each entry has a role, dates, an organisation, an
 
 **To add a page:** see [Add extras](extras.qmd).
 
-### Everything else
+### This guide {#remove-guide}
 
-- **Browser tab icon** — the template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names
-- **This guide** — when you're finished with it, delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`
-
-------------------------------------------------------------------------
-
-## Step 4b — Update your progress tracker {#step-4b}
-
-The research page includes an interactive Gantt-style tracker that reads from `data/timeline.json`. It's set up as a PhD-by-publication tracker, but the structure is generic — rename the rows to chapters, phases, workstreams, or whatever fits your project. Open the file and update:
-
-- **`currentQuarter`** — which quarter you're in (1–16 covers four years)
-- **`estimatedCompletion`** — your target completion year
-- **`milestones`** — key dates to mark on the header (e.g. confirmation, annual reviews). Set `quarter` to the quarter each falls in. Delete this section if you don't need it.
-- **`papers`** — one row per workstream (paper, chapter, phase — rename `label` and `title` freely). Each has a list of `activities`.
-
-Each activity has a `desc` (short label) and a `statuses` object — the keys are quarter numbers, the values are `"done"`, `"wip"`, `"todo"`, or `"goal"`. A single-quarter activity has one entry; a multi-quarter span has two (start and end):
-
-```json
-{ "desc": "Data collection", "statuses": { "3": "wip", "6": "goal" } }
-{ "desc": "Ethics approval",  "statuses": { "1": "done" } }
-```
-
-Add or remove as many rows and activities as you need. If you don't want the tracker at all, delete the first `{=html}` block in `pages/research.qmd` (the one that starts with `Progress tracker`) and remove `data/timeline.json`.
+When you're finished with it, delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`
 
 ------------------------------------------------------------------------
 
@@ -300,56 +277,6 @@ Your site will rebuild automatically and be live within about 2 minutes. Check t
 
 ------------------------------------------------------------------------
 
-## Optional: Change the colours
-
-Use the buttons at the top of this guide to try each colourway around the site. To keep one, open `_quarto.yml` and change `navy` in this line to another name:
-
-```js
-var siteColours = 'navy';
-```
-
-| Name | Colours |
-|---|---|
-| `navy` | Navy and amber |
-| `teal` | Slate and teal |
-| `plum` | Plum and coral |
-| `charcoal` | Charcoal and blue |
-
-To use your own colours, leave that line as `navy`, then open `styles.css` and edit these four near the top:
-
-```css
---navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
---navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
---accent:      #c8922a;   /* highlights and lines */
---accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
-```
-
-`--accent-text` is used for small writing, so keep it dark enough to read.
-
-------------------------------------------------------------------------
-
-## Optional: Custom domain
-
-If you want your site at `yourname.com` instead of the default GitHub URL:
-
-1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
-2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
-3. In your domain registrar's DNS settings, add these four A records and one CNAME:
-
-| Type | Host | Value |
-|---|---|---|
-| A Record | @ | 185.199.108.153 |
-| A Record | @ | 185.199.109.153 |
-| A Record | @ | 185.199.110.153 |
-| A Record | @ | 185.199.111.153 |
-| CNAME Record | www | yourgithubusername.github.io |
-
-4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
-
-This is often ready within an hour, but DNS changes can take up to 24 hours.
-
-------------------------------------------------------------------------
-
 ## Troubleshooting
 
 ::: role-section
@@ -371,11 +298,6 @@ This is often ready within an hour, but DNS changes can take up to 24 hours.
 ::: role-block
 [Contact form not delivering messages]{.role-title}
 [Double-check the access key in `pages/contact.qmd` matches the one from your Web3Forms account. Also check your spam folder for the first few messages — Web3Forms emails sometimes land there initially.]{.role-desc}
-:::
-
-::: role-block
-[Custom domain showing as insecure]{.role-title}
-[Wait for GitHub to provision the SSL certificate after you set up DNS. It often takes under an hour, but can take up to 24 hours. The **Enforce HTTPS** checkbox will become available once it's ready.]{.role-desc}
 :::
 
 ::: role-block

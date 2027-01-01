@@ -16,9 +16,8 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 - Pages for Home, Research, Publications, Projects, Education & Experience, and Contact
 - **Live publications** — syncs automatically from your ORCID profile with journal favicons, APA 7 citations, and RIS downloads
 - **Contact form** — powered by Web3Forms, no backend required
-- **Progress tracker** — an interactive timeline for a PhD or other long project
 - **Four colourways** to choose from, or use your own
-- **Extras you can add one at a time** — teaching, a blog, resources, a reading list, home page cards, software and data, citation counts, visitor counts, and search details
+- **Extras you can add one at a time** — teaching, a blog, resources, a reading list, a progress tracker, home page cards, software and data, citation counts, visitor counts, and search details
 - Automatic deployment — push a change, site updates within 2 minutes
 - Free hosting via GitHub Pages. The only cost is a custom domain, if you want one
 - Optional custom domain (e.g. `yourname.com`)
@@ -52,12 +51,11 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | File | What it controls |
 |---|---|
 | `index.qmd` | Home page — name, bio, photo, tags, featured cards |
-| `pages/research.qmd` | Research focus, PhD papers, progress tracker, supervisors |
+| `pages/research.qmd` | Research focus, PhD papers, supervisors |
 | `pages/publications.qmd` | Publications (from ORCID), profile links, peer review |
 | `pages/history.qmd` | Education, roles, memberships, skills |
 | `pages/projects.qmd` | Optional projects page — remove from `_quarto.yml` if not needed |
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
-| `data/timeline.json` | Progress tracker — rows, activities, quarters, milestones |
 | `_quarto.yml` | Site title, menu, colourway, and links to your profiles |
 | `template.qmd`, `extras.qmd` | The setup guide — delete them, and the Setup guide menu in `_quarto.yml`, when you're finished |
 | `_extras/` | Optional pages and sections, off until you use them |
@@ -106,16 +104,7 @@ var siteColours = 'navy';
 | `plum` | Plum and coral |
 | `charcoal` | Charcoal and blue |
 
-To use your own colours, leave that line as `navy`, then open `styles.css` and edit these four near the top:
-
-```css
---navy:        #1a2e4a;   /* main colour: headings, buttons, navbar */
---navy-light:  #31435c;   /* a little lighter, for when the mouse is over a button */
---accent:      #c8922a;   /* highlights and lines */
---accent-text: #8c661d;   /* a darker accent, so small text is easy to read */
-```
-
-`--accent-text` is used for small writing, so keep it dark enough to read.
+To use your own colours, see [Your own colours](https://ccicm.github.io/academic-website-template/extras.html#own-colours).
 
 ---
 
