@@ -11,7 +11,7 @@ page-layout: full
 [View the template on GitHub](https://github.com/ccicm/academic-website-template){.profile-link}
 :::
 
-This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. Everything below walks you through each step.
+This is the template and setup I used to build this site. It's free, requires no coding experience, and takes about 30–60 minutes from start to a live website. This page covers the key pages. When those are done, you can [add extras](extras.qmd) such as a blog, a reading list, or citation counts.
 
 ::: jump-nav
 [1. Get the template](#step-1){.jump-link}
@@ -23,7 +23,8 @@ This is the template and setup I used to build this site. It's free, requires no
 [7. Photo](#step-7){.jump-link}
 [8. Preview](#step-8){.jump-link}
 [9. Publish](#step-9){.jump-link}
-[Optional extras](#optional-change-the-colours){.jump-link}
+[Colours and domain](#optional-change-the-colours){.jump-link}
+[Add extras](extras.qmd){.jump-link}
 [Troubleshooting](#troubleshooting){.jump-link}
 :::
 
@@ -127,58 +128,73 @@ You'll see all the site files in the **Files** tab in RStudio.
 
 ## Step 4 — Edit your content {#step-4}
 
-All the content lives in `.qmd` files — plain text files with a little formatting syntax. Just replace the placeholder text with your own.
+All the content lives in `.qmd` files — plain text files with a little formatting syntax. Replace the placeholder text with your own. Here's each key page, what goes where, and why it's in that order.
 
-::: role-section
-::: role-block
-[`index.qmd` — Home page]{.role-title}
-[Replace `Your Name`, the tag pills, and the bio paragraph. Add your photo (see Step 7). Then fill in the two Featured cards: what you're working on, and your latest paper.]{.role-desc}
-:::
+### Home {#layout-home}
 
-::: role-block
-[`pages/research.qmd` — Research]{.role-title}
-[Update the research focus paragraph and the paper cards. The progress tracker reads from `data/timeline.json` — edit that file to set your current quarter, completion year, row labels, and activity list (see Step 4b below).]{.role-desc}
-:::
+`index.qmd` — someone should know who you are and where to go next within a few seconds.
 
-::: role-block
-[`pages/publications.qmd` — Publications]{.role-title}
-[Add your ORCID so your papers load by themselves (see Step 5). Update the profile links beside the list and the peer review section.]{.role-desc}
-:::
+1. **Your name**, then two or three **tags** for your roles. Keep each tag to a few words
+2. **Bio** — two or three sentences: what you are, what you study, and why it matters. Leave the detail for the other pages
+3. **Three buttons** — the pages you most want people to open. The first one is filled in, so make it the main one
+4. **Photo** (see [Step 7](#step-7))
+5. **Featured** — two cards: what you're working on now, and your latest paper. Update these whenever something changes
 
-::: role-block
-[`pages/history.qmd` — Education & Experience]{.role-title}
-[Fill in your education history, academic roles, clinical or professional roles, memberships, and skills. Each role block follows the same pattern — copy and paste to add more.]{.role-desc}
-:::
+### Research {#layout-research}
 
-::: role-block
-[`pages/projects.qmd` — Projects]{.role-title}
-[Optional page for side projects, tools, or works in progress. Each card has a status badge (Live / In progress / Planned), tag pills, and link buttons. If you don't need it, delete the file and its two lines in `_quarto.yml`.]{.role-desc}
-:::
+`pages/research.qmd` — the big picture first, then the pieces.
 
-::: role-block
-[`pages/contact.qmd` — Contact form]{.role-title}
-[The contact form uses Web3Forms — get a free access key at [web3forms.com](https://web3forms.com) and replace `YOUR-ACCESS-KEY` in the hidden input field. Submissions will be sent to the email address you register with Web3Forms.]{.role-desc}
-:::
+1. **One or two sentences** under the heading that sum up your research
+2. **Current research focus** — one paragraph in plain language: the question, the methods, and who it's about
+3. **Papers or projects** — one card each, with a badge for how far along it is. Two sentences per card is plenty
+4. **Progress** — the tracker (see [Step 4b](#step-4b)). Remove it if you don't have a long project
+5. **Supervisory team** — names that link to their profiles
 
-::: role-block
-[`_quarto.yml` — Site title and navigation]{.role-title}
-[Change the `title` field to your name. Update the ORCID, Google Scholar, GitHub, and LinkedIn links in the `right:` section, and delete any you don't use. Add or remove menu items to match your pages.]{.role-desc}
-:::
+If your papers are under blind review, describe the topic without giving the full title.
 
-::: role-block
-[`favicon` files — Browser tab icon]{.role-title}
-[The template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names.]{.role-desc}
-:::
+### Publications {#layout-publications}
 
-::: role-block
-[`template.qmd` — This guide]{.role-title}
-[Your copy of the site includes this page. When you're finished with it, delete `template.qmd`, and delete the `template.qmd` and `Setup guide` lines from the menu in `_quarto.yml`.]{.role-desc}
-:::
-:::
+`pages/publications.qmd` — your papers, and proof they're yours.
+
+1. **One sentence** on what you publish about
+2. **Journal articles** — these load from ORCID (see [Step 5](#step-5)), newest first
+3. **Peer review** — the journals you review for. Remove it if there aren't any yet
+4. **Find me online** — links to your profiles, beside the list. Delete any you don't use
+
+No publications yet? Delete this page for now and add it back later.
+
+### Projects {#layout-projects}
+
+`pages/projects.qmd` — software, tools, datasets, and side projects.
+
+Each card has a **badge** (Live, In progress, or Planned), a **title**, **two sentences** on what it does and who it's for, a few **tags**, and **links**. Put the most finished project first. Copy a card to add another.
+
+### Education & Experience {#layout-history}
+
+`pages/history.qmd` — your CV as a web page.
+
+Newest first in every section. Each entry has a role, dates, an organisation, and a short description. Copy an entry to add more, and delete any section that doesn't apply.
+
+### Contact {#layout-contact}
+
+`pages/contact.qmd` — people pick a reason, then the form opens (see [Step 6](#step-6)). Two to four reasons is enough.
+
+### Menu {#layout-menu}
+
+`_quarto.yml` — change `title` to your name, and update the profile links under `right:`. The menu is in order of importance: research, publications, and projects come first, and everything else sits under **More**.
+
+**To remove a page:** delete its file, then delete its two lines in `_quarto.yml`. Also remove any buttons that link to it.
+
+**To add a page:** see [Add extras](extras.qmd).
+
+### Everything else
+
+- **Browser tab icon** — the template uses a graduation cap. To use your own, replace `favicon.svg`, `favicon.png`, `favicon.ico`, and `apple-touch-icon.png`, keeping the same file names
+- **This guide** — when you're finished with it, delete `template.qmd` and `extras.qmd`, then delete the `Setup guide` menu (six lines) from `_quarto.yml`
 
 ------------------------------------------------------------------------
 
-## Step 4b — Update your progress tracker
+## Step 4b — Update your progress tracker {#step-4b}
 
 The research page includes an interactive Gantt-style tracker that reads from `data/timeline.json`. It's set up as a PhD-by-publication tracker, but the structure is generic — rename the rows to chapters, phases, workstreams, or whatever fits your project. Open the file and update:
 
@@ -323,71 +339,6 @@ If you want your site at `yourname.com` instead of the default GitHub URL:
 4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
 
 This is often ready within an hour, but DNS changes can take up to 24 hours.
-
-------------------------------------------------------------------------
-
-## Optional: Reading list
-
-Under **More** there's a small page for papers you'd recommend, pulled from `data/reading.json`. If you don't want it, delete `pages/reading-list.qmd` and its two lines in `_quarto.yml`. To fill it in:
-
-1. Open `data/reading.json`
-2. Add entries in this format:
-
-```json
-[
-  {
-    "doi": "10.1000/xyz123",
-    "title": "Full paper title",
-    "authors": "Smith, J., Jones, A., et al.",
-    "year": "2023",
-    "journal": "Journal Name",
-    "note": "A short note about why this paper is worth reading."
-  }
-]
-```
-
-All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
-
-The page shows the first 5 entries, with a "show more" button for the rest.
-
-------------------------------------------------------------------------
-
-## Optional: Sync your reading list from Google Sheets
-
-If you want to manage your reading list in a spreadsheet rather than editing JSON by hand, the template includes a Google Apps Script (`readinglist_appscript.gs`) that connects a Google Sheet to your site. Once set up, you paste a DOI, PMID, or APA citation into the sheet — metadata and tags are filled in automatically — then click **Sync to website now** to push `data/reading.json` directly to GitHub.
-
-**What you'll need:**
-
-- A GitHub access token that only works on your website — create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires, because you'll need a new one then
-- A Google account with Google Sheets and Google Apps Script access
-- Optional: a free Groq API key from [console.groq.com](https://console.groq.com) — enables AI-generated reading notes
-
-**Setup:**
-
-1. Create a new Google Sheet and open **Extensions → Apps Script**
-2. Delete the default code and paste the contents of `readinglist_appscript.gs`
-3. At the top of the script, update these two lines:
-
-```js
-GITHUB_OWNER: 'YOUR-GITHUB-USERNAME',
-GITHUB_REPO:  'YOUR-REPO-NAME',
-```
-
-4. Also replace `youremail@institution.edu` with your email, everywhere it appears in the script (used for Crossref API politeness)
-5. Save the script (**Ctrl+S**), then reload your Google Sheet — a **📚 Reading List** menu will appear
-6. Run the setup steps in order from that menu (the first time, Google will ask you to give the script permission):
-   - **1. Set GitHub token** — paste your token
-   - **2. Set Groq API key** — optional, skip if you don't want AI-generated notes
-   - **3. Set up sheets & tags** — creates the Reading List, APA Input, and Tags sheets
-   - **5. Install APA trigger** — enables auto-processing when you paste into the sheet
-
-**Adding papers:**
-
-Paste a DOI, PMID, or APA citation into column A of the **APA Input** sheet. The script resolves it to a DOI, fetches metadata from Crossref, suggests tags, and adds a new row to the Reading List. If you set a Groq key, a short reading note is generated automatically — edit it to match your voice.
-
-**Syncing to your site:**
-
-Click **📚 Reading List → Sync to website now**. The script commits `data/reading.json` to your GitHub repo. Your site rebuilds automatically within ~2 minutes.
 
 ------------------------------------------------------------------------
 

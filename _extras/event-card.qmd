@@ -1,0 +1,18 @@
+```{=html}
+<div class="homepage-feature homepage-feature-event" data-last-day="20XX-12-31">
+  <div class="homepage-feature-content">
+    <span class="feature-label">Upcoming event</span>
+    <h3>The title of your talk</h3>
+    <p>The name of the event, the date, and where it is.</p>
+    <a href="https://example.com" class="about-link">Event details →</a>
+  </div>
+</div>
+<script>
+// Hides the card once the last day has passed
+document.querySelectorAll('[data-last-day]').forEach(function(card) {
+  var d = new Date();
+  var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (card.dataset.lastDay < today) card.remove();
+});
+</script>
+```

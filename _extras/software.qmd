@@ -1,0 +1,4 @@
+## Software and data
+
+- [Name of your software or dataset](https://doi.org/) — one line on what it does (20XX)
+- [Name of your software or dataset](https://doi.org/) — one line on what it does (20XX)

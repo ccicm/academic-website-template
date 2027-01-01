@@ -1,0 +1,26 @@
+---
+title: "The title of your post"
+date: 2026-01-01
+categories: [Topic]
+description: "One or two sentences. This is the summary shown in the list of posts."
+page-layout: full
+engine: markdown
+---
+
+::: page-header
+# {{< meta title >}}
+:::
+
+::: post-meta-line
+1 January 2026
+:::
+
+------------------------------------------------------------------------
+
+Open with the point of the post. People decide in the first few lines whether to keep reading.
+
+## A heading for each main idea
+
+Keep paragraphs short. Link to your sources as you go, [like this](https://doi.org/).
+
+To write another post, copy this file, give it a new name, and change the details at the top.

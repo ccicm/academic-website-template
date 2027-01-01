@@ -7,8 +7,17 @@ project:
 website:
   title: "Your Name"
   favicon: favicon.ico
+
+  # EXTRA: search and sharing. Delete the "# " at the start of a line to turn it on
+  # site-url: https://yourname.com
+  # description: "One sentence about you and your research."
+  # image: images/share.jpg
+  # open-graph: true
+  # twitter-card: true
+
   search: false
   navbar:
+    collapse-below: xl
     left:
       - href: pages/research.qmd
         text: Research
@@ -20,10 +29,22 @@ website:
         menu:
           - href: pages/history.qmd
             text: Education & Experience
-          - href: pages/reading-list.qmd
-            text: Reading List
-      - href: template.qmd
-        text: Setup guide
+          # EXTRA pages. Move the page into the pages folder first, then
+          # delete the "# " at the start of its two lines to add it to the menu
+          # - href: pages/teaching.qmd
+          #   text: Teaching
+          # - href: pages/writing/index.qmd
+          #   text: Writing
+          # - href: pages/resources.qmd
+          #   text: Resources
+          # - href: pages/reading-list.qmd
+          #   text: Reading List
+      - text: Setup guide
+        menu:
+          - href: template.qmd
+            text: Set up your site
+          - href: extras.qmd
+            text: Add extras
     right:
       - text: ORCID ↗
         href: https://orcid.org/YOUR-ORCID-ID
@@ -47,16 +68,26 @@ format:
     toc: false
     smooth-scroll: true
     include-in-header:
-      text: |
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-        <link rel="icon" type="image/x-icon" href="/favicon.ico">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <script>
-        // COLOURS: change navy to teal, plum or charcoal
-        var siteColours = 'navy';
-        var keptColours = siteColours;
-        // Lets you try the buttons in the setup guide. They only last until the tab is closed
-        try { var tried = (sessionStorage.getItem('tryColours') || '').split('>'); if (tried[0] === keptColours && tried[1]) siteColours = tried[1]; } catch (e) {}
-        document.documentElement.dataset.colours = siteColours;
-        </script>
+      - text: |
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+          <link rel="icon" type="image/x-icon" href="/favicon.ico">
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+          <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+          <script>
+          // COLOURS: change navy to teal, plum or charcoal
+          var siteColours = 'navy';
+          var keptColours = siteColours;
+          // Lets you try the buttons in the setup guide. They only last until the tab is closed
+          try { var tried = (sessionStorage.getItem('tryColours') || '').split('>'); if (tried[0] === keptColours && tried[1]) siteColours = tried[1]; } catch (e) {}
+          document.documentElement.dataset.colours = siteColours;
+          </script>
+      # EXTRA: details for search engines. Delete the "# " to turn it on
+      # - _extras/search-details.html
+    include-after-body:
+      - text: |
+          <div class="site-last-updated" id="site-last-updated"></div>
+          <script>
+          document.getElementById('site-last-updated').textContent = 'Last updated ' + new Date(document.lastModified).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+          </script>
+      # EXTRA: visitor counts. Delete the "# " to turn it on
+      # - _extras/visitor-counts.html

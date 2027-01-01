@@ -4,6 +4,8 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 
 **[→ Full setup guide](https://ccicm.github.io/academic-website-template/template.html)**
 
+**[→ Extras you can add](https://ccicm.github.io/academic-website-template/extras.html)**
+
 **[→ See the live demo](https://ccicm.github.io/academic-website-template)**
 
 ---
@@ -16,6 +18,7 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 - **Contact form** — powered by Web3Forms, no backend required
 - **Progress tracker** — an interactive timeline for a PhD or other long project
 - **Four colourways** to choose from, or use your own
+- **Extras you can add one at a time** — teaching, a blog, resources, a reading list, home page cards, software and data, citation counts, visitor counts, and search details
 - Automatic deployment — push a change, site updates within 2 minutes
 - Free hosting via GitHub Pages
 - Optional custom domain (e.g. `yourname.com`)
@@ -56,11 +59,11 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
 | `data/timeline.json` | Progress tracker — rows, activities, quarters, milestones |
 | `_quarto.yml` | Site title, menu, colourway, and links to your profiles |
-| `template.qmd` | The setup guide — delete it, and its menu link in `_quarto.yml`, when you're finished with it |
+| `template.qmd`, `extras.qmd` | The setup guide — delete them, and the Setup guide menu in `_quarto.yml`, when you're finished |
+| `_extras/` | Optional pages and sections, off until you use them |
 | `styles.css` | Colours and fonts — pick a colourway in `_quarto.yml` instead, or edit the four colours at the top |
 | `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
 | `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png` | The browser tab icon |
-| `pages/reading-list.qmd`, `data/reading.json` | Optional reading list page |
 
 ---
 
@@ -116,9 +119,9 @@ To use your own colours, leave that line as `navy`, then open `styles.css` and e
 
 ---
 
-## Optional: reading list
+## Extras
 
-The **More** menu includes a small Reading List page, which shows the papers in `data/reading.json`. The [setup guide](https://ccicm.github.io/academic-website-template/template.html#optional-reading-list) explains how to fill it in, sync it from a Google Sheet, or remove it.
+The template starts with the key pages. Everything else is optional and lives in `_extras`. See [Add extras](https://ccicm.github.io/academic-website-template/extras.html) for what each one does, what it needs, and how to turn it on.
 
 ---
 

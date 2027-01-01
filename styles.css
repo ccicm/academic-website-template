@@ -227,7 +227,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
   transition: color 0.18s;
 }
 .about-link:hover { color: var(--navy) !important; }
-.homepage-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 0 0 2rem; }
+.homepage-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(280px, 40%), 1fr)); gap: 1.25rem; margin: 0 0 2rem; }
 .homepage-feature { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
 .homepage-feature-content { padding: 1.25rem 1.4rem 1.4rem; }
 .homepage-feature-paper { padding: 1.4rem; border-top: 4px solid var(--accent); }
@@ -688,6 +688,101 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 @media (max-width: 860px) { .pub-layout { grid-template-columns: 1fr; } .pub-sidebar { display: none; } }
 
 /* ============================================
+   EXTRAS
+   ============================================ */
+/* Resources */
+.resource-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.25rem 0 2rem; }
+.resource-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.15rem 1.25rem; box-shadow: var(--shadow-sm); }
+.resource-card h3 { font-size: 1rem; line-height: 1.4; margin: 0 0 0.35rem; }
+.resource-card h3 a { color: var(--navy); text-decoration: none; }
+.resource-card h3 a:hover { color: var(--accent-text); }
+.resource-meta { color: var(--text-muted); font-size: 0.78rem; font-style: italic; margin-bottom: 0.55rem; }
+.resource-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0 0 0.7rem; }
+.resource-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.8rem; }
+.resource-tag { background: var(--tag-bg); border: 1px solid var(--border); border-radius: 999px; color: var(--tag-color); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.14rem 0.5rem; text-transform: uppercase; }
+.resource-apa { background: transparent; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); cursor: pointer; font-family: inherit; font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.6rem; }
+.resource-apa:hover { background: var(--tag-bg); border-color: var(--navy); color: var(--navy); }
+
+/* Writing */
+.post-meta-line { font-size: 0.82rem; color: var(--text-muted); margin: 0.5rem 0 2rem 0; font-weight: 500; }
+.quarto-listing .card {
+  background: var(--bg-card);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s, transform 0.22s, border-color 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+.quarto-listing .card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+.quarto-listing .card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: transparent !important;
+}
+.quarto-listing .card:hover::after { transform: scaleX(1); }
+
+.quarto-listing .listing-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--navy) !important;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+.quarto-listing .listing-title a {
+  color: var(--navy) !important;
+  text-decoration: none !important;
+}
+.quarto-listing .listing-title a:hover { color: var(--accent-text) !important; }
+
+.quarto-listing .listing-description {
+  font-size: 0.88rem !important;
+  color: var(--text-muted) !important;
+  line-height: 1.65;
+}
+.quarto-listing .listing-date {
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  color: var(--accent-text) !important;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.4rem;
+}
+.quarto-listing .listing-categories .listing-category {
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--tag-bg) !important;
+  color: var(--tag-color) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  padding: 0.15rem 0.55rem !important;
+  cursor: default;
+}
+
+/* Citation counts */
+.pub-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.pub-stat-card { padding: 0.9rem 1rem; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+.pub-stat-heading { display: block; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; }
+.pub-stat-card strong { color: var(--navy); font-size: 1.7rem; font-weight: 800; }
+#citation-note { margin-bottom: 2rem; }
+.pub-stat-card:nth-child(2) { border-top-color: var(--accent); }
+.pub-stat-card:nth-child(3) { border-top-color: #2d7a4f; }
+
+/* Footer */
+.site-last-updated { max-width: 1020px; margin: 2rem auto 1rem; padding: 0 1rem; color: var(--text-muted); font-size: 0.72rem; text-align: center; }
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 @media (max-width: 860px) {
@@ -697,7 +792,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
   .hero-photo { align-self: center; }
   .profile-img { width: 200px; height: 200px; }
   h1 { font-size: 2.6rem; }
-  .paper-grid, .project-grid, .homepage-feature-grid { grid-template-columns: 1fr; }
+  .paper-grid, .project-grid, .resource-grid, .homepage-feature-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .history-two-col { grid-template-columns: 1fr; }
@@ -732,6 +827,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
    ============================================ */
 @media (max-width: 680px) {
   main.content a, main.content code:not(.sourceCode) { overflow-wrap: anywhere; }
+  main.content :not(pre) > code { white-space: normal; }
+  main.content td a { overflow-wrap: normal; }
   main.content table { font-size: 0.75rem; }
   main.content th, main.content td { padding: 0.4rem 0.2rem; overflow-wrap: break-word; }
   main.content th code, main.content td code:not(.sourceCode) { font-size: 0.62rem; padding: 0.1rem; overflow-wrap: normal; white-space: normal; }
