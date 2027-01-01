@@ -165,10 +165,29 @@ Papers worth knowing about.
     actions.append(copy);
     text.append(actions);
     el.append(text);
-    el.dataset.search = [data.title, data.authors, data.journal, data.note, data.abstract, ...(data.themes || []), ...(data.tags || [])].join(' ').toLowerCase();
     $('reading-entries').append(el);
     return { el, data };
   });
+  // ── Search ─────────────────────────────────────────────────
+  // Text is compared as plain lower-case words, without accents or punctuation.
+  const plain = text => ` ${String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+  items.forEach(item => {
+    const d = item.data;
+    item.topText = plain([d.title, d.authors, d.studyType, ...(d.themes || []), ...(d.tags || [])].join(' '));
+    item.allText = item.topText + plain([d.year, d.journal, d.doi, d.note, d.abstract].join(' '));
+  });
+  // Every word has to be there, in any order. Words match from their start, so
+  // "lone" finds "loneliness". One or two letters match whole words where they
+  // can, so "AI" doesn't find every paper with "aim" in it.
+  let words = [];
+  function setWords(query) {
+    words = plain(query).trim().split(' ').filter(Boolean).map(word => {
+      const whole = ` ${word} `;
+      return word.length < 3 && items.some(item => item.allText.includes(whole)) ? whole : ` ${word}`;
+    });
+  }
+  const hasWords = text => words.every(word => text.includes(word));
+
   const byEl = new Map(items.map(item => [item.el, item]));
   const selected = new Set();
   const defaults = () => ({ q: '', themes: [], topics: [], types: [], match: { themes: 'any', topics: 'any' }, yearFrom: '', yearTo: '', sort: 'year-desc', size: 20, page: 1 });
@@ -269,8 +288,7 @@ Papers worth knowing about.
   // Does a paper pass every filter? `skip` leaves one filter out, which is
   // how each menu works out what is still available given the others.
   function matches(item, skip) {
-    const query = state.q.toLowerCase();
-    if (query && !(item.el.dataset.search || '').includes(query)) return false;
+    if (!hasWords(item.allText)) return false;
     for (const [type, multi] of Object.entries(multis)) {
       if (type === skip || !state[type].length) continue;
       const values = multi.values(item);
@@ -322,6 +340,9 @@ Papers worth knowing about.
   function filtered() {
     const result = items.filter(item => matches(item));
     result.sort((a, b) => {
+      // Papers with the words in their title, authors or tags come first
+      const top = hasWords(b.topText) - hasWords(a.topText);
+      if (top) return top;
       if (state.sort === 'title-asc') return a.data.title.localeCompare(b.data.title);
       if (state.sort === 'author-asc') return a.data.authors.localeCompare(b.data.authors);
       if (state.sort === 'year-asc') return (Number(a.data.year) || 0) - (Number(b.data.year) || 0);
@@ -388,11 +409,15 @@ Papers worth knowing about.
   }
 
   function render() {
+    setWords(state.q);
     const result = filtered();
     const totalPages = Math.max(1, Math.ceil(result.length / state.size));
     state.page = Math.min(state.page, totalPages);
     const start = (state.page - 1) * state.size;
     const visible = new Set(result.slice(start, start + state.size).map(item => item.el));
+    const focused = document.activeElement;
+    $('reading-entries').prepend(...visible);
+    if (visible.has(focused.closest?.('.reading-entry'))) focused.focus({ preventScroll: true });
     items.forEach(item => {
       item.el.style.display = visible.has(item.el) ? '' : 'none';
       const checkbox = item.el.querySelector('.reading-select');
