@@ -20,7 +20,7 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 - **Four colourways** to choose from, or use your own
 - **Extras you can add one at a time** — teaching, a blog, resources, a reading list, home page cards, software and data, citation counts, visitor counts, and search details
 - Automatic deployment — push a change, site updates within 2 minutes
-- Free hosting via GitHub Pages
+- Free hosting via GitHub Pages. The only cost is a custom domain, if you want one
 - Optional custom domain (e.g. `yourname.com`)
 
 ---
@@ -29,7 +29,7 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 
 **Step 1 — Get the template**
 
-Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have a paid GitHub plan (free accounts can only publish a site from a public repository).
+Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have GitHub Pro (free accounts can only publish a site from a public repository). Students can get Pro for free through [GitHub Education](https://education.github.com/pack).
 
 **Step 2 — Enable GitHub Pages**
 
