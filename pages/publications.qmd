@@ -4,28 +4,12 @@ page-layout: full
 engine: markdown
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Publications**
-
-Your papers load from ORCID by themselves, so there's no list to keep up to date. In `pages/publications.qmd`:
-
-1. Find `UPDATE THESE TWO LINES`, and put in your ORCID and Google Scholar address
-2. At [orcid.org](https://orcid.org), check that your papers are on your profile and set to **public**
-3. Change the links under `Find me online`, and the peer review section. Delete either if you don't need it
-
-No papers yet? [Delete the page](../design.qmd#menu) for now.
-
-[Next: Projects →](projects.qmd)
-:::
-::::
-
 ::: hero-wrapper
 ::: hero-text
 # Publications
 
 ::: hero-bio
-One sentence about what you publish on. The list below comes from your ORCID profile.
+Open `pages/publications.qmd` and replace this with one sentence about what you publish on.
 :::
 :::
 :::
@@ -40,7 +24,7 @@ One sentence about what you publish on. The list below comes from your ORCID pro
     </div>
     <div class="peer-review-section">
       <h2 id="peer-review">Peer review</h2>
-      <p>Optional: list journals you review for, or remove this section.</p>
+      <p>List the journals you review for, or delete this section.</p>
     </div>
   </div>
 
@@ -204,7 +188,7 @@ async function fetchFullWork(putCode, doi) {
 async function loadOrcidPublications() {
   const container = document.getElementById('orcid-pubs');
   if (ORCID_ID === 'YOUR-ORCID-ID') {
-    container.innerHTML = '<p class="pub-loading">Your papers will show here once you add your ORCID.</p>';
+    container.innerHTML = '<p class="pub-loading">Your papers will load here from ORCID. In <code>pages/publications.qmd</code>, find UPDATE THESE TWO LINES and put in your ORCID and Google Scholar address. On orcid.org, check that your papers are set to public.</p>';
     return;
   }
   try {

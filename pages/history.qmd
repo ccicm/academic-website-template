@@ -3,21 +3,11 @@ title: "Education & Experience"
 page-layout: full
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Education & Experience**
-
-Everything on this page is in `pages/history.qmd`. It works like a CV, with the newest first.
-
-Copy an entry to add another. If you delete a section, delete its button at the top too.
-
-[Next: Contact →](contact.qmd)
-:::
-::::
-
 ::: page-header
 # Education & Experience
 :::
+
+Open `pages/history.qmd` and put the newest first in each section. Copy an entry to add another. If you delete a section, delete its button here too.
 
 ::: jump-nav
 [Education](#education){.jump-link}

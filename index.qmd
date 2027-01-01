@@ -3,21 +3,6 @@ title: "Your Name"
 page-layout: full
 ---
 
-:::: {.content-visible when-meta="setup-notes"}
-::: setup-note
-**Setup note: Home**
-
-Everything on this page is in `index.qmd`. Open it and replace the words with your own.
-
-1. **Your name, tags, and bio** are at the top
-2. **Buttons:** point them at the pages you most want people to open
-3. **Photo:** put yours in the `images` folder and name it `profile.jpg`. In `index.qmd`, delete the line starting `<div class="profile-img`, then take the `<!--` and `-->` off the line below it and put your name in `alt`
-4. **Featured cards:** change these whenever you have something new
-
-[Next: Research →](pages/research.qmd)
-:::
-::::
-
 ::: hero-wrapper
 ::: hero-text
 # Your Name
@@ -27,7 +12,7 @@ Everything on this page is in `index.qmd`. Open it and replace the words with yo
 :::
 
 ::: hero-bio
-Two or three sentences about you: what you do, where you work, and what you study.
+Open `index.qmd` and replace this with two or three sentences about you: what you do, where you work, and what you study.
 :::
 
 ::: hero-links
@@ -37,9 +22,10 @@ Two or three sentences about you: what you do, where you work, and what you stud
 
 ::: hero-photo
 ```{=html}
-<!-- Replace the placeholder below with your own photo:
-     1. Add your photo to the images/ folder (e.g. images/profile.jpg)
-     2. Remove the <div> block and uncomment the line below it -->
+<!-- To add your photo:
+     1. Put it in the images folder and name it profile.jpg
+     2. Delete the next line, which starts with <div
+     3. On the line after that, take off the arrows at each end, and put your name in alt -->
 <div class="profile-img profile-placeholder" role="img" aria-label="Profile photo placeholder"></div>
 <!-- <img src="images/profile.jpg" alt="Your Name" class="profile-img"> -->
 ```
@@ -56,7 +42,7 @@ Two or three sentences about you: what you do, where you work, and what you stud
 
 ### What you're working on now
 
-Two or three sentences about your current research or project, and why it matters.
+Two or three sentences about your current research or project, and why it matters. Change these cards whenever you have something new.
 
 [Read more →](pages/research.qmd){.about-link}
 :::

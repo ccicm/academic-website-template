@@ -2,11 +2,9 @@
 
 A free, professional academic website built with Quarto and hosted on GitHub Pages. No coding experience required.
 
-**[→ 1. Get online](https://ccicm.github.io/academic-website-template/template.html)** (the technical part)
+**[→ Set up and go live](https://ccicm.github.io/academic-website-template/template.html)**
 
-**[→ 2. Make it yours](https://ccicm.github.io/academic-website-template/design.html)** (your words, menu, and colours)
-
-**[→ 3. Add extras](https://ccicm.github.io/academic-website-template/extras.html)**
+**[→ Make it yours](https://ccicm.github.io/academic-website-template/design.html)** (your words, pages, colours, and extras)
 
 **[→ See the live demo](https://ccicm.github.io/academic-website-template)**
 
@@ -28,23 +26,10 @@ A free, professional academic website built with Quarto and hosted on GitHub Pag
 
 ## Quick start
 
-**Step 1 — Get the template**
-
-Click the green **Use this template** button at the top of this page, then **Create a new repository**. Name it whatever you like. Set it to **Public**, unless you have a paid plan or student benefits (free accounts can only publish a site from a public repository). Students can apply for free [GitHub Education benefits](https://education.github.com/pack).
-
-**Step 2 — Enable GitHub Pages**
-
-In your new repo, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-
-Then build the site for the first time: go to the **Actions** tab, click **Deploy Quarto site to GitHub Pages** on the left, then **Run workflow → Run workflow**.
-
-Your site will be live at `https://yourgithubusername.github.io/your-repo-name` within a few minutes.
-
-**Step 3 — Edit your content**
-
-Clone or download the repo, edit the `.qmd` files with your own details, then push. The site updates automatically.
-
-> Each page has a setup note at the top with its own instructions. See [Get online](https://ccicm.github.io/academic-website-template/template.html) for the full steps, including previewing your site and using a custom domain.
+1. Click the green **Use this template** button at the top of this page, then **Create a new repository**
+2. Follow [Set up](https://ccicm.github.io/academic-website-template/template.html) to get it onto your computer
+3. [Make it yours](https://ccicm.github.io/academic-website-template/design.html)
+4. [Go live](https://ccicm.github.io/academic-website-template/template.html#go-live)
 
 ---
 
@@ -59,7 +44,7 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 | `pages/projects.qmd` | Optional projects page — remove from `_quarto.yml` if not needed |
 | `pages/contact.qmd` | Contact form — replace `YOUR-ACCESS-KEY` with your Web3Forms key |
 | `_quarto.yml` | Site title, menu, colourway, and links to your profiles |
-| `template.qmd`, `design.qmd`, `extras.qmd` | The setup guide — see [When you're finished](https://ccicm.github.io/academic-website-template/design.html#finish) |
+| `template.qmd`, `design.qmd` | The setup guide. Delete both, and the Setup guide menu in `_quarto.yml`, when you don't need them |
 | `_extras/` | Optional pages and sections, off until you use them |
 | `styles.css` | Colours and fonts — pick a colourway in `_quarto.yml` instead, or edit the four colours at the top |
 | `images/profile.jpg` | Replace with your own photo, then switch it on in `index.qmd` |
@@ -69,7 +54,7 @@ Clone or download the repo, edit the `.qmd` files with your own details, then pu
 
 ## Extras
 
-The pages are a starting shell, so rename, delete or rearrange them however you like. Everything else is optional and lives in `_extras`. See [Add extras](https://ccicm.github.io/academic-website-template/extras.html) for what each one does, what it needs, and how to turn it on.
+The pages are a starting shell, so rename, delete or rearrange them however you like. Everything else is optional and lives in `_extras`. See [Add extras](https://ccicm.github.io/academic-website-template/design.html#extras) for what each one does, what it needs, and how to turn it on.
 
 ---
 

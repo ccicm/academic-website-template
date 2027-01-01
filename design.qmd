@@ -1,31 +1,30 @@
 ---
 title: "Make it yours"
 page-layout: full
+aliases:
+  - extras.html
 ---
 
 ::: page-header
 # Make it yours
 :::
 
-This page is about what your site says and how it looks. The pages are a starting shell, so rename, rearrange, or delete anything. If your site isn't online yet, [start here](template.qmd).
+Everything here is a starting shell, so rename, rearrange, or delete anything. Keep `quarto preview` running to see your changes as you save.
 
 ::: jump-nav
-[Fill in your pages](#fill-in){.jump-link}
+[Your pages](#fill-in){.jump-link}
 [Names and menu](#menu){.jump-link}
-[Add a page](#add-a-page){.jump-link}
-[Dropdown menus](#dropdown){.jump-link}
 [Colours](#colours){.jump-link}
 [Tab icon](#tab-icon){.jump-link}
-[When you're finished](#finish){.jump-link}
+[Extras](#extras){.jump-link}
+[Go live](template.qmd#go-live){.jump-link}
 :::
 
 ------------------------------------------------------------------------
 
-## Fill in your pages {#fill-in}
+## Your pages {#fill-in}
 
-The instructions are on the pages themselves. Each page has a **Setup note** at the top that says which file to open and what to change, and the placeholder text shows what goes where.
-
-[Start on the Home page →](index.qmd){.hero-btn .btn-primary}
+The placeholder text on each page tells you what to write and which file to open. Replace it as you go, starting with [Home](index.qmd). To add your photo, follow the steps beside it in `index.qmd`.
 
 ------------------------------------------------------------------------
 
@@ -115,10 +114,251 @@ The template uses a graduation cap. To use your own, replace `favicon.svg`, `fav
 
 ------------------------------------------------------------------------
 
-## When you're finished {#finish}
+## Extras {#extras}
 
-1. In `_quarto.yml`, change `setup-notes: true` to `setup-notes: false`. Every setup note disappears from your site
-2. In the same file, delete the `Setup guide` menu (eight lines)
-3. Delete `template.qmd`, `design.qmd`, and `extras.qmd`
+All optional. Click one to see how to add it. Their files are in the `_extras` folder, which stays off your site until you use something from it.
 
-[Add extras →](extras.qmd){.about-link}
+**Two things you'll do a lot:**
+
+- **Turn a line on.** Some lines in `_quarto.yml` start with `# `, which switches them off. Delete the `#` and the one space after it, and leave every other space alone
+- **Add a section.** Some extras go on a page you already have. You paste in one line that looks like `{{< include … >}}`, with an empty line above and below it
+
+```{=html}
+<details class="extra" id="reading-list">
+<summary>Reading list <span>Papers you recommend</span></summary>
+```
+
+1. Move `_extras/reading-list.qmd` into the `pages` folder
+2. In `_quarto.yml`, find the two **Reading List** lines under `EXTRA pages`, and delete the `# ` at the start of each
+
+Then fill in your papers:
+
+1. Open `data/reading.json`
+2. Add entries in this format:
+
+```json
+[
+  {
+    "doi": "10.1000/xyz123",
+    "title": "Full paper title",
+    "authors": "Smith, J., Jones, A., et al.",
+    "year": "2023",
+    "journal": "Journal Name",
+    "note": "A short note about why this paper is worth reading.",
+    "themes": ["Open science"],
+    "tags": ["Data sharing", "Replication"],
+    "studyType": "Review"
+  }
+]
+```
+
+All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
+
+Visitors can search, sort and filter your papers, copy an APA reference, and export the ones they pick. The theme, topic and study type filters only appear if your papers use them.
+
+### Fill it from a Google Sheet (optional) {#google-sheet}
+
+With a Google Sheet, you paste in a DOI, PMID or APA reference and the details are filled in for you. Then you click once to send the list to your website. The list on your site is replaced by the one in your sheet each time, so add all your papers there.
+
+**What you'll need:**
+
+- A Google account
+- A GitHub access token that only works on your website. Create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires
+- Optional: a free key from [console.groq.com](https://console.groq.com), for AI tag suggestions and draft notes. Paper titles, abstracts and your notes are sent to Groq if you use it
+
+**Set it up:**
+
+1. Create a new Google Sheet and open **Extensions → Apps Script**
+2. Delete the code that's there, and paste in everything from `_extras/readinglist_appscript.gs`. You don't need to edit it
+3. Save it (**Ctrl+S**), then go back to your sheet and reload the page. A **📚 Reading List** menu appears after a few seconds
+4. Choose **Setup 1. Create the tabs**. The first time, Google asks you to give the script permission. It may warn that the app isn't verified, because it's your own copy: choose **Advanced**, then **Go to** your project. If nothing happens afterwards, choose the menu item again
+5. Choose **Setup 2. Connect to GitHub**, then paste your repository's address and your token
+6. If you have a Groq key, choose **Setup 3. Add a Groq key**
+7. Open the **Tags** tab and replace the example themes, topics and study types with your own
+
+**Add papers:**
+
+1. Paste a DOI, PMID, APA reference or title into column A of the **APA Input** tab. You can paste several at once, one per row
+2. Look in the **Reading List** tab. The details are filled in, with suggested tags
+3. Check the details and tags, and write a note if you'd like one. A DOI or PMID is the most reliable, because a title or reference can match the wrong paper
+
+**Send them to your site:** choose **📚 Reading List → Sync to website now**. Your site updates in a few minutes.
+
+**Other things in the menu:**
+
+| Menu item | What it does |
+|---|---|
+| Fill in missing details | Looks up empty titles, authors, years, journals and abstracts. Useful after pasting a lot of DOIs straight into the Reading List tab |
+| Tidy tags | Moves study types into their own column, and fills in empty themes |
+| Tag with AI | Suggests tags for papers with an empty **Tag status**. Changes are yellow, so you can check them |
+| Draft missing notes with AI | Writes a first draft from the abstract. Read and edit these before you sync |
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="home-page-cards">
+<summary>Home page cards <span>An upcoming talk, or your latest post</span></summary>
+```
+
+::: homepage-feature-grid
+{{< include _extras/event-card.qmd >}}
+:::
+
+1. Open `index.qmd` and find `:::: homepage-feature-grid`
+2. Paste one of these lines under it:
+
+```markdown
+{{{< include _extras/event-card.qmd >}}}
+```
+
+```markdown
+{{{< include _extras/writing-card.qmd >}}}
+```
+
+3. Edit the words in that file, inside the `_extras` folder
+
+For an event, set `data-last-day` to its last day, such as `2026-11-19`. The card hides itself after that. Two or four cards look tidiest, so you may want to delete one of the cards already there.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="progress-tracker">
+<summary>Progress tracker <span>A timeline for a PhD or other long project</span></summary>
+```
+
+A Gantt-style timeline for a PhD or other long project. Click a row to open it. This one shows the sample data:
+
+{{< include _extras/progress-tracker.qmd >}}
+
+1. Open `pages/research.qmd` and find `## Supervisory team`
+2. Paste this above the long line of dashes that sits over it:
+
+```markdown
+## Progress
+
+{{{< include ../_extras/progress-tracker.qmd >}}}
+```
+
+3. Open `data/timeline.json` and change these:
+
+   - **`currentQuarter`** — which quarter you're in (1–16 covers four years)
+   - **`estimatedCompletion`** — your target completion year
+   - **`milestones`** — key dates to mark on the header (e.g. confirmation, annual reviews). Set `quarter` to the quarter each falls in. Delete this section if you don't need it.
+   - **`papers`** — one row per workstream (paper, chapter, phase — rename `label` and `title` freely). Each has a list of `activities`.
+
+Each activity has a `desc` (short label) and a `statuses` object — the keys are quarter numbers, the values are `"done"`, `"wip"`, `"todo"`, or `"goal"`. A single-quarter activity has one entry; a multi-quarter span has two (start and end):
+
+```json
+{ "desc": "Data collection", "statuses": { "3": "wip", "6": "goal" } }
+{ "desc": "Ethics approval",  "statuses": { "1": "done" } }
+```
+
+Add or remove as many rows and activities as you need.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="software-and-data">
+<summary>Software and data <span>A list on your Publications page</span></summary>
+```
+
+1. Open `pages/publications.qmd` and find `::: about-section` at the bottom
+2. Paste this line above it:
+
+```markdown
+{{{< include ../_extras/software.qmd >}}}
+```
+
+3. Edit `_extras/software.qmd`
+
+A free [Zenodo](https://zenodo.org) account gives your software and datasets a DOI, so people can cite them.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="citation-counts">
+<summary>Citation counts <span>Citations, h-index, and i10-index</span></summary>
+```
+
+**You'll need:** A SerpApi key, if you want them to update by themselves
+
+1. Open `pages/publications.qmd` and find the first line that says ```` ```{=html} ````
+2. Paste this line above it:
+
+```markdown
+{{{< include ../_extras/citation-counts.qmd >}}}
+```
+
+3. Open `data/citations.json` and put in your numbers, the date, and your Google Scholar ID. That's the part after `user=` in your profile's address
+
+You can stop there and change the numbers by hand now and then.
+
+**To have them update by themselves:**
+
+1. Sign up at [serpapi.com](https://serpapi.com) and copy your key. There's a free plan, and each rebuild of your site uses one search
+2. In your repository on GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**
+3. Name it `SERPAPI_KEY`, paste the key, and click **Add secret**. Never put the key in a file, because anyone can read your files
+4. To refresh the numbers every week, open `.github/workflows/Deploy Quarto site to GitHub Pages.yml` on GitHub, click the pencil, and delete the `# ` at the start of the `schedule` and `cron` lines
+
+If Google Scholar can't be reached, your site shows the numbers in `data/citations.json`.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="visitor-counts">
+<summary>Visitor counts <span>How many people visit</span></summary>
+```
+
+**You'll need:** A GoatCounter account
+
+[GoatCounter](https://www.goatcounter.com) counts visits without cookies. It's free for personal sites.
+
+1. Sign up and choose a code. Your dashboard will be at `yourcode.goatcounter.com`
+2. Open `_extras/visitor-counts.html` and change `YOURCODE` to your code
+3. In `_quarto.yml`, find `_extras/visitor-counts.html` near the bottom and delete the `# ` at the start of that line
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="extra" id="search-and-sharing">
+<summary>Search and sharing <span>Better search results and link previews</span></summary>
+```
+
+This helps search engines describe you, and adds a preview when someone shares your link.
+
+1. In `_quarto.yml`, find `EXTRA: search and sharing` near the top. Delete the `# ` at the start of the five lines under it, and put in your own address and sentence
+2. Add a wide picture to the `images` folder and name it `share.jpg`. About 1200 × 630 pixels works well
+3. Open `_extras/search-details.html` and change every line to your details
+4. In `_quarto.yml`, find `_extras/search-details.html` and delete the `# ` at the start of that line
+
+```{=html}
+</details>
+<script>
+// Opens an extra when a link points to it
+function openExtra() {
+  var target = location.hash && document.getElementById(location.hash.slice(1));
+  var extra = target && target.closest('details');
+  if (extra) { extra.open = true; target.scrollIntoView(); }
+}
+window.addEventListener('load', openExtra);
+window.addEventListener('hashchange', openExtra);
+</script>
+```
+
+------------------------------------------------------------------------
+
+## Ready? {#ready}
+
+[Go live →](template.qmd#go-live){.hero-btn .btn-primary}
