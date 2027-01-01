@@ -52,7 +52,7 @@ A professional academic website with pages for Research & Publications, Educatio
 1. Go to the [template repository](https://github.com/ccicm/academic-website-template) on GitHub
 2. Click the green **Use this template** button → **Create a new repository**
 3. Name your repository (e.g. `yourname-website` or just `yourname`)
-4. Make sure it's set to **Public** — this is required for free GitHub Pages hosting
+4. Set it to **Public**. Free GitHub accounts can only publish a site from a public repository. With a paid plan such as GitHub Pro, it can be **Private** instead (the site itself is still public)
 5. Click **Create repository**
 
 You now have your own copy of the template in your GitHub account.
@@ -64,9 +64,10 @@ You now have your own copy of the template in your GitHub account.
 1. In your new repository, click **Settings** (top right of the repo nav)
 2. In the left sidebar, click **Pages**
 3. Under **Build and deployment**, set Source to **GitHub Actions**
-4. That's it — the workflow file already in the template handles the rest
+4. Click the **Actions** tab at the top of the repository. You may see a failed run with a red X — that's from before Pages was switched on, so you can ignore it
+5. On the left, click **Deploy Quarto site to GitHub Pages**, then **Run workflow → Run workflow**
 
-Your site will build automatically. After 1–2 minutes, a URL will appear at the top of the Pages settings screen: `https://yourgithubusername.github.io/your-repo-name`.
+After 1–2 minutes the run will get a green tick, and your site's URL will appear at the top of the Pages settings screen: `https://yourgithubusername.github.io/your-repo-name`. From now on, the site rebuilds by itself every time you push a change.
 
 ------------------------------------------------------------------------
 
@@ -75,9 +76,9 @@ Your site will build automatically. After 1–2 minutes, a URL will appear at th
 1. Open **GitHub Desktop**
 2. Click **File → Clone Repository**
 3. Find your new repository in the list and clone it to a folder on your computer
-4. Open the folder in RStudio: **File → Open Project** → navigate to the folder and click **Open** (no `.Rproj` file is needed)
+4. Open the folder in RStudio: **File → New Project → Existing Directory** → choose the folder and click **Create Project**. RStudio adds a small `.Rproj` file, so next time you can just open that
 
-You'll see all the site files in the file browser on the right side of RStudio.
+You'll see all the site files in the **Files** tab in RStudio.
 
 ------------------------------------------------------------------------
 
@@ -88,7 +89,7 @@ All the content lives in `.qmd` files — plain text files with a little formatt
 ::: role-section
 ::: role-block
 [`index.qmd` — Home page]{.role-title}
-[Replace `Your Name`, the tag pills, and the bio paragraph. Update the photo path once you've added your photo to the `images/` folder. Edit the stats strip to reflect your own numbers and milestones.]{.role-desc}
+[Replace `Your Name`, the tag pills, and the bio paragraph. Add your photo (see Step 8). Edit the stats strip to reflect your own numbers and milestones.]{.role-desc}
 :::
 
 ::: role-block
@@ -115,6 +116,11 @@ All the content lives in `.qmd` files — plain text files with a little formatt
 [`_quarto.yml` — Site title and navigation]{.role-title}
 [Change the `title` field to your name. Update the LinkedIn URL in the `right:` section of the navbar. Add or remove nav items to match your pages.]{.role-desc}
 :::
+
+::: role-block
+[`template.qmd` — This guide]{.role-title}
+[Your copy of the site includes this page. When you're finished with it, delete `template.qmd`, and delete the `template.qmd` and `Website Template` lines from the navbar in `_quarto.yml`.]{.role-desc}
+:::
 :::
 
 ------------------------------------------------------------------------
@@ -135,7 +141,7 @@ Each activity has a `desc` (short label) and a `statuses` object — the keys ar
 { "desc": "Ethics approval",  "statuses": { "1": "done" } }
 ```
 
-Add or remove as many rows and activities as you need. If you don't want the tracker at all, delete the `{=html}` block from `pages/research.qmd` and remove `data/timeline.json`.
+Add or remove as many rows and activities as you need. If you don't want the tracker at all, delete the first `{=html}` block in `pages/research.qmd` (the one that starts with `Progress tracker`) and remove `data/timeline.json`.
 
 ------------------------------------------------------------------------
 
@@ -197,7 +203,7 @@ The homepage and research page show a curated list of papers you've been reading
 ]
 ```
 
-All fields except `doi` are optional — but without `title`, `authors`, `year`, and `journal` your reading list will display bare DOIs instead of paper details. Fill them in manually, or use the Google Sheets sync below to have them fetched automatically.
+All fields except `doi` are optional. If you leave out the `title`, the details are looked up from Crossref each time the page loads, which is slower, and shows a bare DOI if Crossref doesn't have the paper. Fill them in manually, or use the Google Sheets sync below to have them saved for you.
 
 The homepage shows the first 3 entries; the research page shows up to 5, with a "show more" button for the rest.
 
@@ -209,7 +215,7 @@ If you want to manage your reading list in a spreadsheet rather than editing JSO
 
 **What you'll need:**
 
-- A GitHub personal access token (with `repo` scope) — create one at [github.com/settings/tokens](https://github.com/settings/tokens)
+- A GitHub access token that only works on your website — create one at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Under **Repository access**, choose **Only select repositories** and pick your website's repository. Under **Permissions**, add **Contents** and set it to **Read and write**. Treat the token like a password, and note when it expires, because you'll need a new one then
 - A Google account with Google Sheets and Google Apps Script access
 - Optional: a free Groq API key from [console.groq.com](https://console.groq.com) — enables AI-generated reading notes
 
@@ -224,9 +230,9 @@ GITHUB_OWNER: 'YOUR-GITHUB-USERNAME',
 GITHUB_REPO:  'YOUR-REPO-NAME',
 ```
 
-4. Also replace `youremail@institution.edu` with your email (used for Crossref API politeness)
+4. Also replace `youremail@institution.edu` with your email, everywhere it appears in the script (used for Crossref API politeness)
 5. Save the script (**Ctrl+S**), then reload your Google Sheet — a **📚 Reading List** menu will appear
-6. Run the setup steps in order from that menu:
+6. Run the setup steps in order from that menu (the first time, Google will ask you to give the script permission):
    - **1. Set GitHub token** — paste your token
    - **2. Set Groq API key** — optional, skip if you don't want AI-generated notes
    - **3. Set up sheets & tags** — creates the Reading List, APA Input, and Tags sheets
@@ -247,10 +253,12 @@ Click **📚 Reading List → Sync to website now**. The script commits `data/re
 1. Find a headshot photo (square or portrait crops work best)
 2. Rename it `profile.jpg` (or any name you like)
 3. Put it in the `images/` folder inside your project
-4. In `index.qmd`, update the image line to match your filename:
+4. In `index.qmd`, find the photo placeholder near the top. Delete the line that starts with `<div class="profile-img profile-placeholder"`
 
-```
-![Your Name](images/profile.jpg){.profile-img}
+5. Then remove the `<!--` and `-->` around the line below it, so it looks like this. Change the filename if yours is different, and put your name in `alt` (screen readers read it out):
+
+```html
+<img src="images/profile.jpg" alt="Your Name" class="profile-img">
 ```
 
 ------------------------------------------------------------------------
@@ -306,7 +314,8 @@ Replace the hex colour codes with any colours you like. A few examples:
 If you want your site at `yourname.com` instead of the default GitHub URL:
 
 1. Buy a domain from [Namecheap](https://www.namecheap.com), [Cloudflare](https://www.cloudflare.com), or similar (~$15–25 AUD/year for a `.com`)
-2. In your domain registrar's DNS settings, add these four A records and one CNAME:
+2. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → **Save**
+3. In your domain registrar's DNS settings, add these four A records and one CNAME:
 
 | Type | Host | Value |
 |---|---|---|
@@ -316,15 +325,9 @@ If you want your site at `yourname.com` instead of the default GitHub URL:
 | A Record | @ | 185.199.111.153 |
 | CNAME Record | www | yourgithubusername.github.io |
 
-3. Create a file called `CNAME` (no extension) in the root of your repo containing exactly your domain name:
+4. Go back to **Settings → Pages** and tick **Enforce HTTPS** once it becomes available
 
-```
-yourname.com
-```
-
-4. In GitHub: **Settings → Pages → Custom domain** → enter `yourname.com` → Save → tick **Enforce HTTPS** once it appears
-
-DNS propagation takes up to 30–60 minutes.
+This is often ready within an hour, but DNS changes can take up to 24 hours.
 
 ------------------------------------------------------------------------
 
@@ -333,7 +336,7 @@ DNS propagation takes up to 30–60 minutes.
 ::: role-section
 ::: role-block
 [Site not showing after enabling Pages]{.role-title}
-[Check the **Actions** tab in your repo. If there's a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
+[Check the **Actions** tab in your repo. If the only run is from when you created the repo, run it again (see Step 2). If a later run has a red X, click it to see the error. The most common cause is an unclosed `:::` block in a `.qmd` file — every `:::` that opens a div needs a matching `:::` to close it.]{.role-desc}
 :::
 
 ::: role-block
@@ -352,13 +355,8 @@ DNS propagation takes up to 30–60 minutes.
 :::
 
 ::: role-block
-[Contact form not delivering messages]{.role-title}
-[Double-check the access key in `pages/contact.qmd` matches the one from your Web3Forms account. Also check your spam folder for the first few messages — Web3Forms emails sometimes land there initially.]{.role-desc}
-:::
-
-::: role-block
 [Custom domain showing as insecure]{.role-title}
-[Wait 30–60 minutes after setting up DNS for GitHub to provision the SSL certificate. The **Enforce HTTPS** checkbox will become available once it's ready.]{.role-desc}
+[Wait for GitHub to provision the SSL certificate after you set up DNS. It often takes under an hour, but can take up to 24 hours. The **Enforce HTTPS** checkbox will become available once it's ready.]{.role-desc}
 :::
 
 ::: role-block
@@ -370,5 +368,5 @@ DNS propagation takes up to 30–60 minutes.
 ------------------------------------------------------------------------
 
 ::: about-section
-Questions or issues with the template? Feel free to [get in touch](pages/contact.qmd) or [open an issue on GitHub](https://github.com/ccicm/academic-website-template/issues/new).
+Questions or issues with the template? Feel free to [get in touch](https://www.connorconkeymorrison.com/contact.html) or [open an issue on GitHub](https://github.com/ccicm/academic-website-template/issues/new).
 :::
